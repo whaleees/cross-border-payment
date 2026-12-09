@@ -1,0 +1,61 @@
+=== Full Pipeline Demo: Stage 1 -> (Stage 2) -> Stage 3 -> Stage 4 ===
+
+[Prasyarat] 100 transaksi milik SATU user ("Carol"), threshold sliding-window Stage 4 = 700000:
+  (N=100 terlalu banyak untuk dicetak satu per satu; 55/100 transaksi eligible untuk expiry)
+  Total nilai transaksi Carol saat ini (untuk konteks) = 573750
+
+############################################
+# ALUR A (tanpa verified-expiry): 1 -> 3 -> 4 #
+############################################
+
+--- Stage 1: Verifiable Shuffle ---
+    [Stage 1] Prover: ShuffleArgumentPure.Prove (acak nilai+usia dgn SATU permutasi) 57.562 ms
+      -> kirim c_prime, c_age_prime (100 commitment teracak masing-masing, 6.25 KB) + proof (5.09 KB)
+    [Stage 1] Verifier: ShuffleArgumentPure.Verify                         6.063 ms
+      (Stage 1 selalu mengacak nilai+usia bersama walau Alur A tidak punya Stage 2 --
+       konsisten dgn API ShuffleArgumentPure yang sama dipakai Alur B; hasil usia di sini tidak dipakai lagi.
+       Stage 3 menjumlahkan tanpa peduli urutan, jadi commitment scalar-domain untuk Stage 3/4 tetap yang lama, tak berubah.)
+
+--- Stage 3: Sum Verification ---
+    [Stage 3] Prover: sum_witness(values, randomness) -> (S^T, r_sum)      2.100 µs
+    [Stage 3] Verifier: sum_commitments(c_scalar) -> c_S^T  (independen)   14.400 µs
+      S^T = 573750
+
+--- Stage 4: Threshold Check (Persephone: ZkrpGate, P2 -- single checkpoint, no chain) ---
+    [Stage 4] Prover: ZkrpGate.Prove (0<=S^T<=threshold?, SATU MultNnpGate) 3.598 ms
+      -> proof ZkrpGate (448 B)
+    [Stage 4] Verifier: ZkrpGate.Verify                                    429.700 µs
+
+  => S^T=573750 dalam [0,700000], valid = true => DITERIMA
+  Total waktu Alur A (semua prove+verify+challenge di atas): 67.669 ms
+
+###################################################
+# ALUR B (dengan verified-expiry): 1 -> 2 -> 3 -> 4 #
+###################################################
+
+--- Stage 1: Verifiable Shuffle ---
+    [Stage 1] Prover: ShuffleArgumentPure.Prove (acak nilai+usia dgn SATU permutasi) 57.210 ms
+      -> kirim c_prime, c_age_prime (100 commitment teracak masing-masing, 6.25 KB) + proof (5.09 KB)
+    [Stage 1] Verifier: ShuffleArgumentPure.Verify                         6.017 ms
+--- Stage 2: Verified Expiry Update (ExpiryUpdateArgument x1) ---
+  Ronde 1/1: expire "Tx#59" milik Carol (usia 23 bulan >= 12) -- posisi tersembunyi dari Alipay+.
+        [Stage 2] Prover: ExpiryUpdateArgument.Prove (ronde 1)             71.307 ms
+        [Stage 2] Verifier: ExpiryUpdateArgument.Verify (ronde 1)          16.710 ms
+      (1 proof independen, tiap satu cuma membuktikan SATU transaksi ter-zero -- tidak ada state yang dibagi antar ronde)
+
+--- Stage 3: Sum Verification (Tx#59 sudah 0 di c_scalar) ---
+    [Stage 3] Prover: sum_witness(values, randomness) -> (S^T, r_sum)      2.300 µs
+    [Stage 3] Verifier: sum_commitments(c_scalar) -> c_S^T                 11.900 µs
+      S^T = 568250 (turun dari 573750 setelah Tx#59 di-expire)
+
+--- Stage 4: Threshold Check (Persephone: ZkrpGate, P2 -- single checkpoint, no chain) ---
+    [Stage 4] Prover: ZkrpGate.Prove (0<=S^T<=threshold?, SATU MultNnpGate) 81.700 ms
+      -> proof ZkrpGate (448 B)
+    [Stage 4] Verifier: ZkrpGate.Verify                                    439.200 µs
+
+  => S^T=568250 dalam [0,700000], valid = true => DITERIMA
+  Total waktu Alur B (semua prove+verify+challenge di atas): 233.397 ms
+
+=== Ringkasan ===
+  Alur A (1->3->4):    67.669 ms
+  Alur B (1->2->3->4): 233.397 ms  (selisih Stage 2: 165.728 ms)

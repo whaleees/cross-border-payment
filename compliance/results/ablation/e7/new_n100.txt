@@ -1,0 +1,2 @@
+e = 0                        N=100    e=0     PayPay 29.8 ms (29.3 ms)  verifier 7.6 ms (7.5 ms)  Phi 17.9 KB  proofs 5.2 KB
+e = 1                        N=100    e=1     PayPay 31.4 ms (30.9 ms)  verifier 8.1 ms (7.6 ms)  Phi 18.5 KB  proofs 5.8 KB
