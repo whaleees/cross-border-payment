@@ -109,6 +109,7 @@ impl SignedRegistry {
 pub struct Operator {
     sk: SigningKey,
     verifiers: Vec<VerifierEntry>,
+    period_days: u32, // T; PERIOD_DAYS unless an experiment sets another (with_period)
     pub ns: NullifierSet,
 }
 
@@ -119,7 +120,14 @@ impl Operator {
 
     // An operator with a key it had before, e.g. reloaded with a saved experiment.
     pub fn with_key(sk: SigningKey) -> Self {
-        Operator { sk, verifiers: Vec::new(), ns: NullifierSet::default() }
+        Operator { sk, verifiers: Vec::new(), period_days: PERIOD_DAYS, ns: NullifierSet::default() }
+    }
+
+    // A different T, for the experiments that sweep it (decision 18a: 30 and 90 days).
+    // The protocol is unchanged; the registry just carries this T.
+    pub fn with_period(mut self, days: u32) -> Self {
+        self.period_days = days;
+        self
     }
 
     pub fn public_key(&self) -> VerifyingKey {
@@ -137,7 +145,7 @@ impl Operator {
 
     // G0 steps 10-11.
     pub fn publish(&self) -> SignedRegistry {
-        let registry = Registry { period_days: PERIOD_DAYS, verifiers: self.verifiers.clone() };
+        let registry = Registry { period_days: self.period_days, verifiers: self.verifiers.clone() };
         let sig = self.sk.sign(&registry.digest());
         SignedRegistry { registry, sig }
     }
@@ -218,6 +226,14 @@ mod tests {
         let mut signed = op.publish();
         signed.registry.verifiers[0].limit = 1_000;
         assert!(!signed.verify(&op.public_key()));
+    }
+
+    #[test]
+    fn an_operator_can_publish_another_period() {
+        let op = Operator::new().with_period(30);
+        let signed = op.publish();
+        assert_eq!(signed.registry.period_days, 30);
+        assert!(signed.verify(&op.public_key()));
     }
 
     #[test]
