@@ -1,0 +1,11 @@
+honest histories  trials 300  falsely rejected 0
+rollback_old_token               trials 300  falsely approved 0
+re_registration                  trials 300  falsely approved 0
+package_for_another_round        trials 300  falsely approved 0
+request_over_the_limit           trials 300  falsely approved 0
+foreign_record_in_old_list       trials 300  falsely approved 0
+replaced_output_commitment       trials 300  falsely approved 0
+dates_moved_apart_from_amounts   trials 300  falsely approved 0
+amounts_moved_apart_from_dates   trials 300  falsely approved 0
+wrong_expired_count              trials 300  falsely approved 0
+forged_front_total               trials 300  falsely approved 0

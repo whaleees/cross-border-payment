@@ -1,0 +1,15 @@
+2026-12-08T22:55:32 built features=
+2026-12-08T22:56:33 E1_small try=1 exit=0 freeMB=2236
+2026-12-08T22:58:00 E1_big try=1 exit=0 freeMB=2570
+2026-12-08T22:59:21 E2 try=1 exit=0 freeMB=2839
+2026-12-08T23:00:37 E3 try=1 exit=0 freeMB=2886
+2026-12-08T23:01:21 E4 try=1 exit=0 freeMB=2852
+2026-12-08T23:04:48 E4_k999 try=1 exit=0 freeMB=2807
+2026-12-08T23:07:42 E5 try=1 exit=0 freeMB=2990
+2026-12-08T23:07:45 built features=vartime-prover
+2026-12-08T23:08:23 E6_E1 try=1 exit=0 freeMB=3013
+2026-12-08T23:09:13 E6_E2 try=1 exit=0 freeMB=3031
+2026-12-08T23:09:15 built features=
+2026-12-08T23:16:09 E9 try=1 exit=0 freeMB=3126
+2026-12-08T23:16:21 E8 try=1 exit=0 freeMB=3047
+2026-12-08T23:16:21 done

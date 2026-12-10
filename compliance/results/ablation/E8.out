@@ -1,0 +1,10 @@
+N=100    threads=1   6 rounds in 0.22 s = 27.8 rounds/s   latency p50 36.2 ms p95 37.1 ms max 37.1 ms
+N=100    threads=2   12 rounds in 0.25 s = 47.8 rounds/s   latency p50 41.4 ms p95 49.0 ms max 49.0 ms
+N=100    threads=4   24 rounds in 0.33 s = 72.0 rounds/s   latency p50 51.8 ms p95 65.9 ms max 87.5 ms
+N=100    threads=8   48 rounds in 0.46 s = 104.5 rounds/s   latency p50 70.2 ms p95 90.5 ms max 98.5 ms
+N=100    threads=16  96 rounds in 0.65 s = 148.0 rounds/s   latency p50 98.2 ms p95 127.7 ms max 140.4 ms
+N=1000   threads=1   6 rounds in 1.29 s = 4.7 rounds/s   latency p50 197.7 ms p95 300.8 ms max 300.8 ms
+N=1000   threads=2   12 rounds in 1.29 s = 9.3 rounds/s   latency p50 218.7 ms p95 236.9 ms max 236.9 ms
+N=1000   threads=4   24 rounds in 1.70 s = 14.1 rounds/s   latency p50 268.8 ms p95 309.9 ms max 320.8 ms
+N=1000   threads=8   48 rounds in 2.33 s = 20.6 rounds/s   latency p50 376.1 ms p95 438.5 ms max 444.5 ms
+N=1000   threads=16  96 rounds in 3.11 s = 30.9 rounds/s   latency p50 491.2 ms p95 543.0 ms max 585.9 ms
