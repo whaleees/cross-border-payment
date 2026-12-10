@@ -1,0 +1,4 @@
+k = 0                        N=1000   e=0     PayPay 174.4 ms (172.1 ms)  verifier 41.4 ms (40.6 ms)  Phi 140.0 KB  proofs 14.8 KB
+k = 1                        N=1001   e=0     PayPay 187.1 ms (184.9 ms)  verifier 42.2 ms (41.3 ms)  Phi 140.4 KB  proofs 15.0 KB
+k = 10                       N=1010   e=0     PayPay 287.6 ms (284.5 ms)  verifier 66.8 ms (65.0 ms)  Phi 142.9 KB  proofs 16.1 KB
+k = 100                      N=1100   e=0     PayPay 1123.7 ms (1107.8 ms)  verifier 244.4 ms (240.5 ms)  Phi 166.4 KB  proofs 25.5 KB

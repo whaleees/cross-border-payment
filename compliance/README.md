@@ -61,6 +61,9 @@ tests/story.rs     Singapore, Japan, Thailand, Singapore, and a year later
 benches/           components.rs (one proof at a time), scaling.rs (by N and m)
 examples/          breakdown.rs: where one round's time goes, step by step
                    compare.rs: every optimisation level side by side (src/level.rs)
+                   ablation/: one parameter per experiment, one CSV row per run
+scripts/           ablation_plot.py: medians of those CSVs and the figures
+results/ablation/  the measured CSVs
 ```
 
 ## Running it
@@ -79,49 +82,74 @@ cargo run --release --example compare -- 1000 10
                                              # level, ending in a comparison table;
                                              # the history is saved under target/
                                              # and reused (--fresh rebuilds it)
+cargo run --release --example ablation -- levels n=10,100,1000 runs=20
+                                             # also: shuffle, expired, domestic,
+                                             # period, throughput, correctness
+python scripts/ablation_plot.py              # medians and figures from the CSVs
 ```
 
 The prover's multi-scalar multiplications run in constant time by default, because
 their scalars encode the secret permutation. The `vartime-prover` feature swaps in
-the variable-time versions, only to measure what constant time costs.
+the variable-time versions, only to measure what constant time costs. The `serde`
+feature derives serialisation for the round's types and adds snapshot and restore
+for PayPay and the verifier, for the backend application.
 
 ---
 
 ## Results
 
-Measured on an Intel Core i7-13650HX laptop, on one core, release build, on
-2026-10-17; medians from criterion. This is a different machine from the one in
-the repository README, so the two sets of numbers should not be compared directly.
+Measured on an Intel Core i7-13650HX laptop (14 cores, 20 threads), release build,
+on AC power in the "Performance" power plan, on 2026-12-08 with
+`examples/ablation`; medians. Timings run on one core, throughput on many. Other
+applications were not all closed, and a second session of the same programs differed
+by up to about 25% in time (proof sizes were identical). Every table runs the latest
+level (`Level::B2`) unless it says otherwise. This is a different machine from the
+one in the repository README, so the two sets of numbers should not be compared
+directly. KB here is 1,024 bytes.
 
-**One proof at a time** (`benches/components.rs`):
+**Optimisation levels** (`src/level.rs`, `examples/compare.rs`). Each level adds one
+optimisation to the one before it; every level stays in the code, so one run can
+time them side by side. From B1 on a level changes the protocol, and prover and
+verifier must then run the same one. One round at `N` = 1,000 (grid 16 × 63),
+20 runs per level:
+
+| Level | Adds | PayPay | vs Baseline | Verifier | Φ | Proofs |
+|---|---|---|---|---|---|---|
+| Baseline | | 458.7 ms | | 56.6 ms | 141.0 KB | 15.8 KB |
+| A1 | Karatsuba for the diagonals of S6 | 268.4 ms | −41% | 56.6 ms | 141.0 KB | 15.8 KB |
+| A2 | Precomputed table for `g_ran` when re-randomising | 233.3 ms | −49% | 57.2 ms | 141.0 KB | 15.8 KB |
+| A3 | PayPay keeps its list compressed between rounds | 224.3 ms | −51% | 57.1 ms | 141.0 KB | 15.8 KB |
+| B1 | Π.MIDEq over one old record as the list's representative | 215.2 ms | −53% | 42.9 ms | 141.0 KB | 15.8 KB |
+| B2 | One S6 on the random combination `W = C + λ·D` | 178.8 ms | −61% | 42.0 ms | 140.0 KB | 14.8 KB |
+
+At `N` = 10,000 (5 runs) PayPay goes from 4.56 s to 1.59 s and the verifier from
+475 ms to 361 ms. A1–A3 change only the implementation; B1 and B2 change the
+protocol, and their pseudocode and security argument are written out with it.
+
+**One proof at a time** (`benches/components.rs`, an earlier session on 2026-11-23,
+criterion medians; not directly comparable with the other tables):
 
 | Component | Prove | Verify | Size |
 |---|---|---|---|
-| Π.Tag | 0.12 ms | 0.12 ms | 128 B |
-| State token over 10 pairs (sign / check) | 0.10 ms | 0.11 ms | 100 B |
-| Bulletproofs, 2 tail dates, 16 bit | 3.9 ms | 0.60 ms | 608 B |
-| Bulletproofs, `S` and `B − S`, 64 bit | 14.7 ms | 1.5 ms | 736 B |
-| Shuffle, `N` = 100 (10 × 10) | 30.3 ms | 6.1 ms | 4.7 KB |
+| Π.Tag | 0.18 ms | 0.16 ms | 128 B |
+| State token over 10 pairs (sign / check) | 0.11 ms | 0.13 ms | 100 B |
+| Bulletproofs, 2 tail dates, 16 bit | 4.9 ms | 0.69 ms | 608 B |
+| Bulletproofs, `S` and `B − S`, 64 bit | 17.1 ms | 1.8 ms | 736 B |
+| Shuffle, `N` = 100 (10 × 10) | 18.2 ms | 7.0 ms | 4.1 KB |
 
-**The shuffle by `N`**, at the protocol's grid `m = min(16, ⌊√N⌋)`
-(`benches/scaling.rs`). The prover's secret multi-scalar multiplications run in
-constant time by default; the second column swaps in variable time.
+**The shuffle alone**, by `N` and grid rows `m` (10 runs). The protocol uses
+`m = min(16, ⌊√N⌋)`.
 
-| `N` | Grid | Prove | Prove, variable time | Verify | Proof |
+| `N` | `m` | Prove | Prove, variable time | Verify | Proof |
 |---|---|---|---|---|---|
-| 100 | 10 × 10 | 29.5 ms | 18.6 ms | 6.0 ms | 4.7 KB |
-| 1,000 | 16 × 63 | 387 ms | 177 ms | 35 ms | 14.7 KB |
-| 10,000 | 16 × 625 | 3.62 s | 1.26 s | 300 ms | 102.5 KB |
-
-**The shuffle by `m`** at `N` = 1,000, the trade-off between prover time and proof
-size:
-
-| `m` | Grid | Prove | Prove, variable time | Verify | Proof |
-|---|---|---|---|---|---|
-| 1 | 1 × 1000 | 96 ms | 43 ms | 43 ms | 94.2 KB |
-| 4 | 4 × 250 | 131 ms | 65 ms | 38 ms | 40.5 KB |
-| 16 | 16 × 63 | 387 ms | 177 ms | 35 ms | 14.7 KB |
-| 32 | 32 × 32 | 663 ms | 303 ms | 38 ms | 14.3 KB |
+| 1,000 | 1 | 102 ms | 55 ms | 31 ms | 94.1 KB |
+| 1,000 | 4 | 111 ms | 67 ms | 26 ms | 40.3 KB |
+| 1,000 | 16 | 138 ms | 92 ms | 23 ms | 13.7 KB |
+| 1,000 | 32 | 169 ms | 119 ms | 24 ms | 12.3 KB |
+| 10,000 | 1 | 1.01 s | 0.49 s | 247 ms | 937.8 KB |
+| 10,000 | 4 | 1.08 s | 0.54 s | 198 ms | 391.8 KB |
+| 10,000 | 16 | 1.25 s | 0.68 s | 162 ms | 101.5 KB |
+| 10,000 | 32 | 1.48 s | 0.90 s | 156 ms | 56.2 KB |
 
 **A whole round** with `N` pairs: PayPay answering the request (G3–G5) and the
 verifier checking and deciding (G6–G7). The package Φ includes the lists of
@@ -129,33 +157,71 @@ commitments the verifier needs; the proofs are the smaller part.
 
 | `N` | PayPay | PayPay, variable time | Verifier | Φ | of which proofs |
 |---|---|---|---|---|---|
-| 10 | 17.2 ms | 16.4 ms | 3.9 ms | 4.4 KB | 3.0 KB |
-| 100 | 49.2 ms | 38.1 ms | 9.7 ms | 18.6 KB | 5.9 KB |
-| 1,000 | 442 ms | 236 ms | 51 ms | 141.0 KB | 15.8 KB |
+| 10 | 19.6 ms | 19.9 ms | 4.2 ms | 4.2 KB | 2.8 KB |
+| 100 | 37.6 ms | 33.4 ms | 9.7 ms | 17.9 KB | 5.3 KB |
+| 1,000 | 178.8 ms | 138.6 ms | 42.0 ms | 140.0 KB | 14.8 KB |
+| 10,000 | 1.59 s | not measured | 361 ms | 1,352.8 KB | 102.7 KB |
+
+**Expired and domestic records** at `N` = 1,000, PayPay / verifier:
+
+| `e` expired | time | | `k` new domestic | time |
+|---|---|---|---|---|
+| 0 | 177 / 42 ms | | 0 | 174 / 41 ms |
+| 10 | 219 / 61 ms | | 10 | 288 / 67 ms |
+| 100 | 555 / 204 ms | | 100 | 1.12 / 0.24 s |
+| 500 | 1.59 / 0.65 s | | 999 | 8.27 / 1.81 s |
+
+With one year of history judged under `T` = 30 or 90 days, 918 or 753 records leave
+in a single round: 3.00 / 1.26 s and 2.96 / 1.23 s, against 0.17 / 0.04 s at
+`T` = 365. This is the one-off cost of dropping them all at once, not the steady cost
+of a short window.
+
+**Throughput and latency** (many cores, one copy of the history per thread, no shared
+nullifier set, no network):
+
+| `N` | TPS, 1 thread | TPS, 16 threads | p50 latency, 1 / 16 threads |
+|---|---|---|---|
+| 100 | 24.5 | 155.2 | 0.04 / 0.10 s |
+| 1,000 | 5.1 | 29.9 | 0.20 / 0.52 s |
+| 10,000 | 0.56 | 3.21 | 1.74 / 4.90 s |
+
+The thesis proposal aimed at more than 500 TPS and under 1 s at 10,000 transactions.
+Neither is met on this machine.
+
+**Correctness**, 300 random trials per case: no honest history rejected, and none of
+ten kinds of attack accepted.
+
+Where one round's time goes at `N` = 1,000 (`examples/breakdown.rs`, best of 5,
+session of 2026-11-23):
+PayPay 161 ms, of which the shuffle (S1–S6) 117 ms, with S6 on `W` 53 ms (109.7 ms
+for the two lists before B2); re-randomising the `2N` outputs 21.6 ms with the
+`g_ran` table (51.8 ms without); compressing every list 14.4 ms; Bulletproofs for
+the amounts 13.4 ms. The verifier 36 ms, of which the shuffle check 19 ms and
+compressing every list once 14.5 ms.
 
 What the numbers say:
 
-- Proof sizes match the formulas exactly: `32·(9m + 5n + 11)` bytes for the shuffle
-  with `m ≥ 2`, `32·(3n + 13)` with one row.
+- Proof sizes match the formulas exactly: `32·(7m + 5n + 11)` bytes for the
+  shuffle with `m ≥ 2` and `32·(3n + 11)` with one row (B2; before B2, with two
+  separate multi-exponentiation arguments, `32·(9m + 5n + 11)` and `32·(3n + 13)`).
 - Computing each diagonal of the multi-exponentiation argument as one multi-scalar
-  multiplication is what makes a 16-row grid affordable. The earlier √N-grid
-  implementation, which multiplied point by point, took 48 s to prove at
-  `N` = 10,000 on this machine; here it is 3.6 s in constant time and 1.3 s in
-  variable time.
-- Constant time costs the prover about 2–3 times. The verifier only handles public
-  values, so its commitments always run in variable time. At `N` = 1,000 its shuffle
-  check takes 35 ms, against 46 ms when it shared the prover's constant-time
-  routine.
+  multiplication, and then with Karatsuba, is what makes a 16-row grid affordable.
+  The earlier √N-grid implementation, which multiplied point by point, took 48 s
+  to prove at `N` = 10,000 on this machine (an earlier session); here it is 1.25 s
+  in constant time and 0.68 s in variable time.
+- Prover time grows with `m` and one row is always fastest, so `m` = 16 buys a
+  smaller proof, not speed. At `N` = 10,000 `m` = 32 would save another 45 KB for
+  224 ms, about 3% of Φ.
+- Constant time costs the shuffle's prover 1.3–2.1 times, a whole round about 1.3
+  times at `N` = 1,000. The verifier only handles public values, so its commitments
+  always run in variable time.
+- Expired and new domestic records are what make a round expensive, because each
+  needs a range proof and Bulletproofs pads their number to a power of two.
 - Each side compresses every point of a round once and hashes those bytes into
-  stmt, the state tokens and the shuffle transcript; before, the same point was
-  compressed up to three times. That took the verifier at `N` = 1,000 from 81 ms
-  to 51 ms. The one compression left, about 14 ms, stands in for reading Φ off the
-  wire. PayPay saves as much, which shows in the variable-time column (255 to
-  236 ms) but is lost in the noise of the constant-time one, where the diagonals
-  of the multi-exponentiation argument alone take about 290 ms
-  (`examples/breakdown.rs`). The tables above time each component on its own,
-  compressing its own lists, so they did not change.
-- At `N` = 1,000 the lists in Φ are 125 KB and the proofs 16 KB. As long as the
+  stmt, the state tokens and the shuffle transcript. The one compression left on
+  the verifier's side, about 14 ms at `N` = 1,000, stands in for reading Φ off the
+  wire.
+- At `N` = 1,000 the lists in Φ are 125 KB and the proofs 15 KB. As long as the
   verifier sees every commitment, which is what makes the shuffle hide anything,
   the message cannot be smaller than linear in `N`.
 

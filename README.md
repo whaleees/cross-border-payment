@@ -61,10 +61,17 @@ The full system runs in six steps:
    changed, and proves that `f` holds.
 6. **Decision.** The client checks every proof and approves or rejects.
 
-**This repository implements steps 1 and 4**: the commitment scheme and the proofs
-over it. Step 5 (verifiable shuffle, sliding window, oblivious update, verified
-expiry) is a separate work package that builds on these commitments. None of the
-code here depends on it.
+**The `ibc` crate at the root of this repository implements steps 1 and 4**: the
+commitment scheme and the proofs over it. None of its code depends on step 5.
+
+**Step 5 lives in [compliance/](compliance/README.md)**, a separate crate in this
+repository that builds on `ibc` without changing it: the verifiable shuffle (a
+Bayer–Groth argument over every transaction's pair of commitments, amount and
+date), the sliding-window expiry check, the check that the kept total stays within
+the limit, the state token and nullifier set that make the history complete, and
+the round that runs all of it. It uses the proofs here as they are: Π.MIDEq,
+Π.TxVer, Π.FullEq and Π.VEq. See [compliance/README.md](compliance/README.md) for
+what a round checks, how it performs, and what it assumes.
 
 Real settlement between banks, currency exchange, AML risk scoring, and wallet
 security are outside the scope of both.
@@ -230,6 +237,7 @@ src/
   txver.rs        Π.TxVer
   mideq.rs        Π.MIDEq
   batchver.rs     BatchVer
+compliance/       step 5: verifiable shuffle, sliding window, state token (own crate, own README)
 examples/demo.rs  a live demo: one payment story that runs every Advanced protocol
 benches/          speed measurements (per protocol, and how they scale)
 tests/            proof sizes; false approval and rejection counts
