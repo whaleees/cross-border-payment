@@ -1,0 +1,132 @@
+[
+  {
+    "file": "scenario_01.csv",
+    "protocol": "IDEq",
+    "scenario": "honest"
+  },
+  {
+    "file": "scenario_02.csv",
+    "protocol": "IDEq",
+    "scenario": "false statement"
+  },
+  {
+    "file": "scenario_03.csv",
+    "protocol": "IDEq",
+    "scenario": "replayed to another ctx"
+  },
+  {
+    "file": "scenario_04.csv",
+    "protocol": "IDEq",
+    "scenario": "tampered response"
+  },
+  {
+    "file": "scenario_05.csv",
+    "protocol": "VVer",
+    "scenario": "honest"
+  },
+  {
+    "file": "scenario_06.csv",
+    "protocol": "VVer",
+    "scenario": "false statement"
+  },
+  {
+    "file": "scenario_07.csv",
+    "protocol": "VVer",
+    "scenario": "replayed to another ctx"
+  },
+  {
+    "file": "scenario_08.csv",
+    "protocol": "VVer",
+    "scenario": "tampered response"
+  },
+  {
+    "file": "scenario_09.csv",
+    "protocol": "VEq",
+    "scenario": "honest"
+  },
+  {
+    "file": "scenario_10.csv",
+    "protocol": "VEq",
+    "scenario": "false statement"
+  },
+  {
+    "file": "scenario_11.csv",
+    "protocol": "VEq",
+    "scenario": "replayed to another ctx"
+  },
+  {
+    "file": "scenario_12.csv",
+    "protocol": "VEq",
+    "scenario": "tampered response"
+  },
+  {
+    "file": "scenario_13.csv",
+    "protocol": "FullEq",
+    "scenario": "honest"
+  },
+  {
+    "file": "scenario_14.csv",
+    "protocol": "FullEq",
+    "scenario": "false statement"
+  },
+  {
+    "file": "scenario_15.csv",
+    "protocol": "FullEq",
+    "scenario": "replayed to another ctx"
+  },
+  {
+    "file": "scenario_16.csv",
+    "protocol": "FullEq",
+    "scenario": "tampered response"
+  },
+  {
+    "file": "scenario_17.csv",
+    "protocol": "TxVer",
+    "scenario": "honest"
+  },
+  {
+    "file": "scenario_18.csv",
+    "protocol": "TxVer",
+    "scenario": "false statement"
+  },
+  {
+    "file": "scenario_19.csv",
+    "protocol": "TxVer",
+    "scenario": "replayed to another ctx"
+  },
+  {
+    "file": "scenario_20.csv",
+    "protocol": "TxVer",
+    "scenario": "tampered response"
+  },
+  {
+    "file": "scenario_21.csv",
+    "protocol": "MIDEq (n=5)",
+    "scenario": "honest"
+  },
+  {
+    "file": "scenario_22.csv",
+    "protocol": "MIDEq (n=5)",
+    "scenario": "false statement"
+  },
+  {
+    "file": "scenario_23.csv",
+    "protocol": "MIDEq (n=5)",
+    "scenario": "replayed to another ctx"
+  },
+  {
+    "file": "scenario_24.csv",
+    "protocol": "MIDEq (n=5)",
+    "scenario": "tampered response"
+  },
+  {
+    "file": "scenario_25.csv",
+    "protocol": "BatchVer (m=8)",
+    "scenario": "honest batch"
+  },
+  {
+    "file": "scenario_26.csv",
+    "protocol": "BatchVer (m=8)",
+    "scenario": "one false proof in 8"
+  }
+]

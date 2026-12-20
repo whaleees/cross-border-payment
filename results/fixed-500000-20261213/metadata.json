@@ -1,0 +1,8 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+  "logical_cpus": 16,
+  "runs": 500000,
+  "git_commit": "34a77aa37815f884ad467e7bd131d28b4516b25b",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)"
+}
