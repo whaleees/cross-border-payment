@@ -1,0 +1,25 @@
+# IBC review
+
+Priority reflects impact on interpretation or integration. The observations below concern software contracts, evidence and usability. They do not establish cryptographic flaws.
+
+## What callers must know
+
+- **(IBC) High — Identity is an input.** src/params.rs maps bytes to a number. TxVer compares against a supplied reference. Neither step authenticates a passport or establishes permission to pay. Put reference issuer, lifetime and account mapping in the API example. Test a change of account details through the application.
+- **(IBC) High — Equality is narrower than validity.** tests/integration.rs explicitly distinguishes the owner check from hidden sum equality. A developer can misread the word “value” as “permitted monetary amount.” Document public inputs, guaranteed relationship and outstanding policy checks on each exported proof type.
+- **(IBC) High — Context is caller-managed.** src/ctx.rs offers a structured 78-byte format while individual APIs accept byte slices and examples reuse constant contexts. This is convenient for fixtures. Provide a complete example that constructs a real round, records completion and distinguishes a repeated delivery from a new payment.
+- **(IBC) Medium — Secrets are easy to copy or print.** Opening in src/commitment.rs derives Copy and Debug. Diagnostics can contain sensitive data. Prefer redacted formatting and document ownership, retention and disposal. Add a logging test using synthetic values.
+- **(IBC) Medium — Business types disappear early.** A scalar carries no currency, decimal scale or indication that it represents a day. Give callers typed amounts and days at conversion boundaries. Include a worked conversion from displayed units to integer units.
+- **(IBC) Medium — Different failure conventions.** MIDEqProof::prove asserts equal input lengths and at least two entries. verify returns false for too few commitments. A service needs to distinguish invalid caller arguments from a failed check. Provide a checked constructor returning a descriptive error.
+- **(IBC) Medium — Empty batch semantics.** src/batchver.rs returns true for zero items. This is mathematically conventional. An application requiring evidence of at least one event needs a separate count check and a documented empty-input policy.
+- **(IBC) Medium — Batch failure gives one bit.** A caller needing per-customer decisions still needs a fallback. Measure individual rechecking and queue delay before setting a batch size. Report time to decision per customer alongside amortized CPU time.
+- **(IBC) Minor — Verb ambiguity.** commitment::verify checks an opening. Proof verify methods check statements without receiving that opening. The shared name is idiomatic but confusing in a tutorial. Show both method signatures side by side and explain who receives which secrets.
+
+## Measurement and maintenance
+
+- **(IBC) High — Three different costs can all be called throughput.** examples/runtime_fixed.rs times verification alone and a local commit/prove/verify path. Its “end to end” comment ends at local verification. Rename charts by included operations. A reciprocal mean estimates serial capacity under those conditions.
+- **(IBC) Medium — Constant proof size leaves variable input cost.** tests/sizes.rs counts compressed points and scalar fields. It does not measure complete transport frames. For 1,000 freshly transmitted commitments alone allow 32,000 bytes before the 96-byte MIDEq proof, assuming no caching. Report cached and uncached budgets.
+- **(IBC) Medium — Allocation behavior matters.** src/mideq.rs builds coefficient and term vectors and batchver.rs prepares arrays per item. results/peak-heap.csv reports 13,420,416 additional bytes at batch size 10,000 versus 5,952 for sequential verification. Set a budget per worker and measure concurrent high-water use before recommending the largest group.
+- **(IBC) Medium — The slow suite is easy to miss.** tests/rates.rs uses ignore and defaults to 10,000. A green ordinary test run says nothing about completing the thesis count. Add a small automatic run with the configured count printed and archive the long run separately.
+- **(IBC) Medium — Reproducibility depends on the working tree.** At review time tests/rates.rs was modified and fixed-run examples, scripts and datasets were untracked in root Git. A reader cloning only that revision may lack the published workflow. Archive a versioned bundle with exact inputs, a manifest and a regeneration check.
+- **(IBC) Minor — Scenario selection is positional.** scripts/thesis_subset.py infers expected acceptance from the numeric filename modulo four. Its assertions assume the current order and Python assertions can be disabled. Use a scenario manifest with expected outcomes and explicit exceptions. Test it after reordering the input files.
+- **(IBC) Minor — Duplicate experiment sources have different roles.** results/fixed-500000-20261213 contains snapshots named like active code. Label them frozen evidence, retain hashes and document which files rebuild the original run. This prevents later fixes silently changing the meaning of earlier results.
