@@ -1,0 +1,256 @@
+NASKAH PRESENTASI — IDENTITY-BINDING COMMITMENT
+Kresna Winata Perwiro Negoro / 5025231308
+
+Mengikuti thesis-presentation.pptx, 27 slide.
+Target latihan: sekitar 15 menit. Pembagian waktu merupakan panduan, bukan durasi pasti.
+Jangan membaca semua label diagram atau setiap angka pada tabel. Gunakan teks ini sebagai alur penjelasan.
+
+======================================================================
+SLIDE 1 — PEMBUKAAN | sekitar 20 detik
+======================================================================
+
+Selamat pagi/siang, Bapak dan Ibu. Saya Kresna Winata Perwiro Negoro. Pada kesempatan ini saya akan menjelaskan project Identity-Binding Commitment untuk cross-border payment. Project ini membahas bagaimana client dapat memeriksa klaim mengenai identitas dan nilai transaksi, tanpa harus menerima seluruh data sensitif pengguna.
+
+======================================================================
+SLIDE 2 — ALUR PRESENTASI | sekitar 10 detik
+======================================================================
+
+Saya mulai dari masalah yang ingin diselesaikan, kemudian rancangan sistem dan mekanisme pembuktiannya. Setelah itu saya akan menunjukkan implementasi, hasil pengukuran, dan kesimpulan.
+
+======================================================================
+SLIDE 3 — LATAR BELAKANG | sekitar 50 detik
+======================================================================
+
+Bayangkan pengguna melakukan pembayaran kepada merchant di luar negeri melalui wallet yang biasa digunakannya. Dalam skenario ini, client menerima payment request, sedangkan server milik wallet provider menyimpan identitas dan riwayat transaksi pengguna.
+
+Client membutuhkan kepastian bahwa record yang diperiksa terkait dengan identitas yang sama dan nominal transaksi sesuai dengan klaim. Namun, mengirim seluruh data kepada client juga membuka informasi yang tidak diperlukan.
+
+Di sisi lain, client tidak dapat sekadar menerima jawaban server. Jadi, kebutuhan kita ada dua: membatasi pengungkapan data dan menyediakan klaim yang dapat diverifikasi.
+
+======================================================================
+SLIDE 4 — MASALAH | sekitar 35 detik
+======================================================================
+
+Ada dua pendekatan langsung yang menyisakan masalah. Jika seluruh data dibuka, client dapat memeriksa relasinya, tetapi privasi pengguna berkurang. Jika client hanya menerima jawaban server, data tetap tersembunyi, tetapi kebenaran klaim belum terbukti.
+
+Pertanyaan project ini adalah bagaimana client dapat memverifikasi klaim server tanpa membuka data sensitif pengguna. Klaim yang menjadi fokus adalah relasi identitas dan nilai transaksi.
+
+======================================================================
+SLIDE 5 — KEBUTUHAN PROJECT | sekitar 25 detik
+======================================================================
+
+Dari masalah tersebut, project membutuhkan empat kemampuan. Pertama, menyembunyikan sekaligus mengikat identitas dan nilai. Kedua, memeriksa identity equality antar-record. Ketiga, memeriksa kesesuaian nilai terhadap statement. Keempat, mengurangi biaya ketika jumlah pemeriksaan bertambah.
+
+Kebutuhan inilah yang menjelaskan mengapa kita membangun satu commitment dan beberapa protokol dengan fungsi berbeda.
+
+======================================================================
+SLIDE 6 — ALUR PENGGUNAAN | sekitar 30 detik
+======================================================================
+
+Alurnya terdiri dari commit, prove, dan verify. Server membuat commitment dari identitas, nilai, dan randomness. Server kemudian bertindak sebagai prover dan membuat proof menggunakan opening yang diketahuinya.
+
+Client bertindak sebagai verifier. Ia memeriksa commitment, statement, proof, dan context transaksi. Opening tetap berada di sisi prover. Hasil pemeriksaan ini nantinya dapat digunakan oleh lapisan keputusan sistem yang lebih besar.
+
+======================================================================
+SLIDE 7 — COMMITMENT | sekitar 55 detik
+======================================================================
+
+Commitment dapat dibayangkan sebagai pengikatan data yang isinya disembunyikan. Pada IBC, satu commitment mengikat dua atribut: identitas dan nilai transaksi.
+
+Pada formula ini, id adalah representasi identitas sebagai scalar, v adalah nilai transaksi, dan r adalah blinding factor. Ketiganya dikombinasikan dengan generator publik. Tuple id, v, dan r disebut opening dan disimpan secara rahasia.
+
+Blinding yang segar dan uniform memberikan sifat hiding. Sementara itu, computational binding mencegah commitment dibuka ke atribut berbeda, berdasarkan asumsi DLR. Encoding commitment berukuran 32 byte.
+
+Namun, commitment saja belum menunjukkan bahwa suatu relasi benar. Untuk itu kita membutuhkan proof.
+
+======================================================================
+SLIDE 8 — SATU POLA REPRESENTATION PROOF | sekitar 55 detik
+======================================================================
+
+Beberapa protokol dalam project ini menggunakan pola representation proof yang sama. Statement publik dinyatakan sebagai target U pada basis publik B. Prover mengetahui witness w yang memenuhi representation tersebut.
+
+Prover memilih masker acak dan membuat first message t. Challenge beta dihitung melalui Fiat–Shamir, dengan mengikat domain protokol, parameter, statement, context, dan t. Prover lalu membentuk response z.
+
+Verifier memeriksa persamaan di sebelah kiri menggunakan input publik dan proof. Witness tidak dikirim. Intinya, kita membuktikan pengetahuan atas representation, lalu memakai asumsi kriptografis untuk menghubungkannya dengan klaim identitas atau nilai yang ingin diperiksa.
+
+======================================================================
+SLIDE 9 — IDENTITY EQUALITY | sekitar 40 detik
+======================================================================
+
+Kebutuhan pertama adalah menghubungkan payment dengan record yang berasal dari identitas yang sama. Di diagram, kedua commitment memakai id yang sama, tetapi nilai dan blinding-nya boleh berbeda.
+
+IDEq memungkinkan prover membuktikan relasi tersebut tanpa memberikan opening kepada verifier. Proof-nya berukuran 96 byte.
+
+Verifier mengetahui bahwa identitas yang dikomit sama, tetapi tidak mengetahui identitas aslinya. Linkage ini memang diungkap oleh statement. Pemeriksaan ini juga tidak membuktikan bahwa server sudah menyertakan seluruh riwayat pengguna.
+
+======================================================================
+SLIDE 10 — MENGAPA RELASINYA DAPAT DIPERIKSA? | sekitar 40 detik
+======================================================================
+
+Kuncinya adalah melihat komponen yang saling membatalkan. Pada IDEq, jika identitas sama, komponen identitas hilang ketika kedua commitment dikurangkan. Prover membuktikan representation pada basis nilai dan blinding yang tersisa.
+
+Pada VVer, kita mengurangi nilai publik kali generator nilai. Pada VEq, komponen nilai saling membatalkan. Pada FullEq, identitas dan nilai sama, sehingga hanya perbedaan blinding yang tersisa.
+
+Jadi, setiap protokol memakai target dan witness yang disesuaikan dengan relasinya.
+
+======================================================================
+SLIDE 11 — MIDEq | sekitar 35 detik
+======================================================================
+
+Jika record yang diperiksa banyak, kita dapat memakai IDEq berulang kali. Namun, jumlah proof terpisah ikut bertambah.
+
+MIDEq memperluas identity equality untuk banyak commitment dalam satu proof. Selisih commitment digabung menggunakan bobot yang terikat pada seluruh input dan context.
+
+Ukuran proof tetap 96 byte. Tetapi verifier tetap membutuhkan semua commitment, sehingga ukuran statement dan pekerjaan verifikasi tidak menjadi konstan. Manfaat performanya akan terlihat pada bagian hasil.
+
+======================================================================
+SLIDE 12 — VALUE VERIFICATION | sekitar 30 detik
+======================================================================
+
+Kebutuhan berikutnya adalah memastikan nominal pada payment request sesuai dengan nilai dalam commitment. Di sini nilai v aksen memang diketahui client.
+
+VVer membuktikan bahwa nilai yang dikomit sama dengan nilai publik tersebut. Identitas dan blinding factor tetap tersembunyi, tetapi nominalnya tidak diklaim rahasia karena menjadi public input.
+
+Dengan demikian, client dapat memeriksa kesesuaian nominal tanpa meminta identitas pengguna.
+
+======================================================================
+SLIDE 13 — VALUE EQUALITY | sekitar 30 detik
+======================================================================
+
+VEq menangani kebutuhan yang berbeda: dua record perlu memiliki nominal yang sama, tetapi nominal tersebut tetap tersembunyi. Ini adalah hidden value equality.
+
+Pada diagram, nilai v sama, sedangkan identitas boleh berbeda. Karena itu, VEq dapat menjadi kemampuan pendukung untuk konsistensi nominal antar-record. Proof berukuran 96 byte.
+
+Perbedaannya dengan VVer adalah tidak ada nominal publik yang harus diberikan kepada verifier.
+
+======================================================================
+SLIDE 14 — FULL EQUALITY | sekitar 30 detik
+======================================================================
+
+FullEq digunakan ketika commitment berubah, tetapi identitas dan nilainya harus dipertahankan. Contohnya adalah re-randomization, yaitu mengganti blinding tanpa mengganti kedua atribut tersebut.
+
+Karena identitas dan nilai sama, selisih commitment hanya berasal dari randomness. Proof berukuran 64 byte.
+
+Ini kemampuan pendukung untuk memeriksa kesamaan isi, dan tidak dapat menggantikan VEq pada kasus ketika identitas memang berbeda.
+
+======================================================================
+SLIDE 15 — TxVer | sekitar 35 detik
+======================================================================
+
+Untuk satu payment, kita dapat membutuhkan dua pemeriksaan sekaligus: identitas cocok dengan reference commitment dan nominal cocok dengan payment request.
+
+TxVer menggabungkan kedua klausa menggunakan shared challenge serta masker independen. Verifier memeriksanya sebagai satu kesatuan.
+
+Ukuran proof tetap 192 byte, sama dengan total IDEq dan VVer terpisah. Reference commitment harus sudah terautentikasi; autentikasi ini tidak disediakan oleh TxVer sendiri. Jadi, proof memberikan assurance terhadap acuan yang digunakan, bukan menentukan sendiri keaslian acuan.
+
+======================================================================
+SLIDE 16 — BatchVer | sekitar 30 detik
+======================================================================
+
+Ketika banyak IDEq proofs sudah tersedia, biaya verifikasi dapat dikurangi melalui BatchVer. Verifier menggabungkan persamaan pemeriksaan dengan bobot hash dan memeriksanya melalui satu MSM gabungan.
+
+Inputnya adalah proof, statement, dan context masing-masing, bukan private openings. Outputnya keputusan accept atau reject bersama, bukan proof baru.
+
+Jika batch ditolak, hasil tersebut belum menunjukkan item mana yang salah.
+
+======================================================================
+SLIDE 17 — PEMERIKSAAN GABUNGAN | sekitar 20 detik
+======================================================================
+
+Perbedaan ketiganya dapat diringkas seperti ini. MIDEq menggabungkan banyak commitment menjadi satu proof. TxVer menyusun dua klausa dalam satu proof. BatchVer menggabungkan pemeriksaan proof yang sudah ada.
+
+Jadi, walaupun sama-sama melakukan penggabungan, objek yang digabung dan hasilnya berbeda.
+
+======================================================================
+SLIDE 18 — CONTOH SINTETIS | sekitar 35 detik
+======================================================================
+
+Gunakan contoh ini untuk melihat perbedaannya. Commitment c nol dan c satu memakai identitas Alice, tetapi nilainya 100 dan 250. Karena identitas sama, IDEq diharapkan menerima.
+
+Commitment c nol dan c dua memiliki identitas berbeda, tetapi sama-sama bernilai 100. VEq diharapkan menerima.
+
+FullEq menerima pasangan dengan identitas dan nilai sama, seperti c nol dan c tiga, tetapi menolak c nol dan c satu. Ini ilustrasi ekspektasi protokol; opening ditampilkan hanya untuk pengajaran.
+
+======================================================================
+SLIDE 19 — INPUT DAN CONTEXT DIUBAH | sekitar 25 detik
+======================================================================
+
+Proof juga terikat pada statement dan context saat dibuat. Misalnya, TxVer dibuat untuk nominal publik 250. Jika nilai publik diganti menjadi 251, proof yang sama diharapkan ditolak.
+
+Begitu pula proof untuk context tx-A tidak dapat langsung digunakan pada tx-B. Context binding membantu mencegah penggunaan ulang proof pada context yang berbeda.
+
+======================================================================
+SLIDE 20 — RINGKASAN PROTOKOL | sekitar 10 detik
+======================================================================
+
+Tabel ini merangkum pemilihan protokol. Pilih berdasarkan relasi yang perlu diperiksa dan informasi yang boleh diketahui verifier, bukan hanya berdasarkan proof size terkecil.
+
+======================================================================
+SLIDE 21 — DARI KEBUTUHAN KE IMPLEMENTASI | sekitar 25 detik
+======================================================================
+
+Jika kita kembali ke masalah awal, setiap mekanisme memiliki peran. Commitment menyembunyikan opening. Equality dan value proofs membuat klaim dapat diperiksa. MIDEq dan BatchVer membantu mengurangi biaya pada skala lebih besar.
+
+Komponen ini menjadi identity/value layer. Autentikasi acuan, retrieval yang lengkap, serta compliance dan settlement penuh tetap memerlukan komponen lain.
+
+======================================================================
+SLIDE 22 — IMPLEMENTASI DAN EVALUASI | sekitar 35 detik
+======================================================================
+
+Prototipe diimplementasikan dalam Rust menggunakan curve25519-dalek, Ristretto255, Merlin, dan SHA-512. Demo yang tersimpan mencatat 17 skenario lulus, mencakup kasus benar dan perubahan input atau context sesuai protokol.
+
+Evaluasi mengukur proving time, verification time, dan proof size. Pengukuran dilakukan pada satu mesin dalam release build dan single thread, dengan fixture disiapkan di luar timed loop.
+
+Hasil demo mendukung perilaku fungsional. Keamanan memerlukan argumen kriptografis, sedangkan benchmark ini mengukur biaya komputasi, bukan latency pembayaran end-to-end.
+
+======================================================================
+SLIDE 23 — BIAYA OPERASI | sekitar 35 detik
+======================================================================
+
+Ada tiga hal yang perlu diperhatikan dari tabel ini. Commitment berukuran 32 byte. VEq dan FullEq memiliki ukuran proof berbeda karena membuktikan relasi yang berbeda. TxVer tetap berukuran 192 byte, tetapi menunjukkan penghematan waktu yang terbatas terhadap pasangan IDEq dan VVer.
+
+Proving time pasangan sekitar 157,6 mikrodetik, dibandingkan 140,6 mikrodetik untuk TxVer. Perbedaan verification time lebih kecil. Ini hasil deskriptif satu sesi, tanpa klaim signifikansi statistik.
+
+======================================================================
+SLIDE 24 — PERFORMA MIDEq | sekitar 40 detik
+======================================================================
+
+Pada seribu commitment, MIDEq mencatat proving time 9,47 milidetik dibandingkan 86,30 milidetik untuk pairwise IDEq. Verification time sekitar 13,09 dibandingkan 67,54 milidetik.
+
+Ukuran proof juga berbeda: 96 byte dibandingkan 95.904 byte. Jadi, manfaatnya terlihat pada himpunan besar.
+
+Namun, pada dua commitment MIDEq lebih lambat. Titik pertama yang diukur dan menguntungkan adalah lima; tiga dan empat tidak diukur. Karena itu, exact break-even belum diketahui.
+
+======================================================================
+SLIDE 25 — PERFORMA BatchVer | sekitar 35 detik
+======================================================================
+
+Pada sepuluh ribu proof, BatchVer membutuhkan sekitar 46,6 mikrodetik per proof, dibandingkan 68,0 mikrodetik untuk individual verification. Rasio waktunya sekitar 1,46 kali.
+
+Manfaat terukur mulai terlihat pada batch berisi sepuluh proof, sedangkan satu proof justru lebih lambat melalui batching. Artinya, batching relevan ketika volume pemeriksaan cukup besar. Biaya pencarian item yang salah setelah batch gagal belum diukur.
+
+======================================================================
+SLIDE 26 — KESIMPULAN | sekitar 35 detik
+======================================================================
+
+Ada tiga hasil utama. Pertama, IBC mengikat identitas dan nilai dalam satu commitment berukuran 32 byte. Kedua, proof memungkinkan client memeriksa relasi yang dibutuhkan dengan pengungkapan data terbatas. Ketiga, penggabungan melalui MIDEq dan BatchVer memberi manfaat pada skala yang lebih besar dalam kondisi benchmark yang diuji.
+
+Dengan demikian, project ini menyediakan fondasi agar client memperoleh assurance atas klaim identitas dan nilai, tanpa harus menerima seluruh data sensitif pengguna.
+
+======================================================================
+SLIDE 27 — PENUTUP | sekitar 10 detik
+======================================================================
+
+Demikian penjelasan project saya. Terima kasih atas perhatian Bapak dan Ibu. Saya siap menerima pertanyaan dan masukan.
+
+======================================================================
+PANDUAN LATIHAN — TIDAK DIBACA SAAT PRESENTASI
+======================================================================
+
+- Durasi panduan per slide berjumlah sekitar 14 menit 15 detik, menyisakan sekitar 45 detik untuk jeda dan perpindahan slide. Sesuaikan setelah latihan dengan stopwatch.
+- Pada slide 8 dan 10, jelaskan pola dan cancellation; tidak perlu membaca setiap simbol.
+- Pada slide 17 dan 20, cukup sampaikan perbedaan utama tanpa mengulang semua protokol.
+- Pada slide 23–25, tunjuk angka pembanding saat menyebutkannya. Jangan membaca seluruh tabel atau semua titik grafik.
+- Angka pada contoh sintetis adalah ilustrasi. Jangan menyebutnya sebagai hasil eksekusi atau pengukuran baru.
+- Ukuran proof tidak sama dengan total komunikasi. Benchmark komputasi tidak sama dengan throughput sistem pembayaran.
+- Jika ditanya detail persamaan, gunakan slide terkait dan speaker notes pada PowerPoint sebagai bahan penjelasan lanjutan.
