@@ -1,0 +1,165 @@
+Captured UTC: 2026-11-29T12:27:22.274604+00:00
+
+$ rustc --version
+rustc 1.95.0 (59807616e 2026-04-14)
+
+Exit code: 0
+
+$ cargo --version
+cargo 1.95.0 (f2d3ce0bd 2026-03-21)
+
+Exit code: 0
+
+$ git rev-parse HEAD
+34a77aa37815f884ad467e7bd131d28b4516b25b
+
+Exit code: 0
+
+$ rustfmt --edition 2024 --check examples/defense_demo.rs
+
+Exit code: 0
+
+$ cargo test --locked --release --lib
+    Finished `release` profile [optimized] target(s) in 0.23s
+     Running unittests src\lib.rs (target\release\deps\ibc-0f2fb6f6da6d0c50.exe)
+
+running 104 tests
+test batchver::tests::empty_batch_accepts ... ok
+test commitment::tests::bytes_roundtrip ... ok
+test commitment::tests::commit_then_verify ... ok
+test commitment::tests::rerand_changes_the_point ... ok
+test commitment::tests::wrong_blinding_fails ... ok
+test commitment::tests::homomorphism_holds ... ok
+test commitment::tests::hiding_same_opening_different_blinding_differs ... ok
+test commitment::tests::rerand_keeps_identity_and_value ... ok
+test ctx::tests::every_field_changes_the_bytes ... ok
+test ctx::tests::layout_is_fixed ... ok
+test commitment::tests::wrong_identity_fails ... ok
+test commitment::tests::rerand_twice_is_rerand_once ... ok
+test batchver::tests::wrong_ctx_in_one_item_rejects ... ok
+test batchver::tests::single_proof_batch_matches ... ok
+test commitment::tests::wrong_value_fails ... ok
+test fulleq::tests::different_identity_fails ... ok
+test fulleq::tests::different_value_fails ... ok
+test fulleq::tests::proof_size_is_64_bytes ... ok
+test batchver::tests::all_valid_batch_accepts ... ok
+test fulleq::tests::rerandomisation_verifies ... ok
+test fulleq::tests::proof_does_not_transfer_to_a_shifted_pair ... ok
+test fulleq::tests::proof_is_bound_to_the_context ... ok
+test ideq::tests::different_identities_fail ... ok
+test batchver::tests::errors_cannot_be_made_to_cancel ... ok
+test ideq::tests::identical_commitments_verify ... ok
+test batchver::tests::batch_agrees_with_individual ... ok
+test ideq::tests::fiat_shamir_equals_the_interactive_protocol ... ok
+test ideq::tests::extractor_recovers_the_witness ... ok
+test ideq::tests::proof_is_bound_to_the_context ... ok
+test ideq::tests::ni_proof_verifies ... ok
+test ideq::tests::proof_is_bound_to_the_statement ... ok
+test ideq::tests::same_identity_verifies ... ok
+test batchver::tests::weights_depend_on_every_part_of_every_item ... ok
+test ideq::tests::two_proofs_for_the_same_statement_differ ... ok
+test ideq::tests::wrong_witness_fails ... ok
+test ideq::tests::wrong_challenge_fails ... ok
+test mideq::tests::n_equals_2_verifies ... ok
+test params::tests::derived_generators_are_deterministic ... ok
+test mideq::tests::gammas_match_the_spec_formula ... ok
+test params::tests::derived_generators_depend_on_set_and_index ... ok
+test mideq::tests::proof_is_bound_to_the_context ... ok
+test mideq::tests::identities_cannot_be_made_to_cancel ... ok
+test mideq::tests::all_same_identity_verifies ... ok
+test params::tests::generators_are_distinct_and_non_identity ... ok
+test params::tests::generators_match_published_test_vectors ... ok
+test mideq::tests::reordering_commitments_fails ... ok
+test params::tests::print_generator_test_vectors ... ok
+test params::tests::identity_hash_separates_inputs ... ok
+test schnorr::tests::extractor_recovers_the_secret ... ok
+test mideq::tests::every_hash_binds_every_commitment ... ok
+test params::tests::setup_is_deterministic ... ok
+test schnorr::tests::honest_proof_verifies ... ok
+test schnorr::tests::simulator_produces_an_accepting_transcript ... ok
+test schnorr::tests::wrong_challenge_fails ... ok
+test schnorr::tests::wrong_secret_fails ... ok
+test params::tests::derived_generators_avoid_pp ... ok
+test sigma::tests::extractor_recovers_the_witness ... ok
+test batchver::tests::one_bad_proof_rejects ... ok
+test sigma::tests::engine_proof_is_accepted_by_the_real_ideq_verifier ... ok
+test sigma::tests::honest_one_base_verifies ... ok
+test sigma::tests::engine_proof_is_accepted_by_the_real_vver_verifier ... ok
+test sigma::tests::length_mismatch_is_rejected ... ok
+test sigma::tests::honest_two_base_verifies ... ok
+test sigma::tests::real_ideq_proof_is_accepted_by_the_engine ... ok
+test sigma::tests::simulator_produces_an_accepting_transcript ... ok
+test sigma::tests::real_vver_proof_is_accepted_by_the_engine ... ok
+test sigma::tests::wrong_witness_fails ... ok
+test sigma::tests::wrong_statement_binding_fails ... ok
+test sigma::tests::msm_check_agrees_with_the_textbook_equation ... ok
+test sigma::tests::target_as_terms_matches_the_evaluated_target ... ok
+test txver::tests::masks_do_not_leak_the_identity ... ok
+test txver::tests::merge_weight_depends_on_the_responses ... ok
+test txver::tests::challenge_depends_on_every_input ... ok
+test txver::tests::declared_value_mismatch_fails ... ok
+test txver::tests::proof_size_is_192_bytes ... ok
+test txver::tests::clauses_cannot_be_mixed ... ok
+test txver::tests::plain_sum_forgery_is_rejected ... ok
+test txver::tests::valid_transaction_verifies ... ok
+test txver::tests::proof_is_bound_to_the_context ... ok
+test veq::tests::different_values_fail ... ok
+test veq::tests::proof_is_bound_to_the_context ... ok
+test txver::tests::wrong_identity_fails ... ok
+test txver::tests::value_clause_cannot_be_forged_backwards ... ok
+test veq::tests::proof_is_bound_to_the_statement ... ok
+test veq::tests::proof_does_not_transfer_to_a_shifted_pair ... ok
+test veq::tests::same_value_across_two_users ... ok
+test txver::tests::wrong_value_fails ... ok
+test mideq::tests::a_different_identity_in_any_position_fails ... ok
+test vver::tests::extractor_recovers_the_witness ... ok
+test veq::tests::same_value_verifies ... ok
+test veq::tests::two_proofs_for_the_same_statement_differ ... ok
+test vver::tests::correct_value_verifies ... ok
+test vver::tests::ni_proof_verifies ... ok
+test vver::tests::proof_against_different_commitment_fails ... ok
+test vver::tests::proof_is_bound_to_the_context ... ok
+test vver::tests::fiat_shamir_equals_the_interactive_protocol ... ok
+test vver::tests::proof_is_bound_to_the_statement ... ok
+test vver::tests::vver_proof_is_bound_to_the_claimed_value ... ok
+test vver::tests::two_proofs_for_the_same_statement_differ ... ok
+test vver::tests::wrong_blinding_witness_fails ... ok
+test vver::tests::wrong_identity_witness_fails ... ok
+test vver::tests::wrong_public_value_fails ... ok
+test vver::tests::zero_value_verifies ... ok
+test mideq::tests::proof_is_constant_size ... ok
+
+test result: ok. 104 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+Exit code: 0
+
+$ cargo test --locked --release --test sizes
+    Finished `release` profile [optimized] target(s) in 0.20s
+     Running tests\sizes.rs (target\release\deps\sizes-8a899b87c6dbfc2d.exe)
+
+running 1 test
+test proof_sizes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+Exit code: 0
+
+$ cargo test --locked --release --example defense_demo
+    Finished `release` profile [optimized] target(s) in 0.20s
+     Running unittests examples\defense_demo.rs (target\release\examples\defense_demo-e58abf809639cf94.exe)
+
+running 2 tests
+test tests::guard_requires_the_exact_failure ... ok
+test tests::rejection_expectation_does_not_hide_errors ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+Exit code: 0
+
+$ cargo clippy --locked --release --example defense_demo -- -D warnings
+    Finished `release` profile [optimized] target(s) in 0.29s
+
+Exit code: 0

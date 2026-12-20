@@ -1,0 +1,106 @@
+$ cargo run --locked --release --example defense_demo
+    Finished `release` profile [optimized] target(s) in 0.26s
+     Running `target\release\examples\defense_demo.exe`
+IBC DEFENSE DEMO | actual library execution | not a benchmark
+Pi. means the specification's proof protocol symbol.
+SYNTHETIC PRIVATE INPUTS, intentionally disclosed for teaching:
+  reference=(alice,0,11), payment=(alice,1500,22)
+  history=(alice,700,33), receiver=(bob,1500,44)
+  refreshed=(alice,1500,55); tuples are (identity,value,blinding).
+  Identity labels are hashed by hash_identity; amounts are scalar units.
+  Fixed blindings are DEMO ONLY; library proof masks still use OsRng.
+  Context: synthetic-defense/tx-001. No real identity authentication.
+
+IBC -> I1 correct opening
+  Recompute the commitment from its synthetic opening.
+  expected: verification acceptance
+  actual: verification acceptance -> PASS
+
+IBC -> I2 altered opening
+  Claim value 1501 for the commitment to 1500.
+  expected: verification rejection
+  actual: verification rejection -> PASS
+
+Pi.MIDEq -> M1 shared identity
+  Three alice commitments have different values and blindings.
+  expected: verification acceptance
+  actual: verification acceptance -> PASS
+
+Pi.MIDEq -> M2 different identity
+  Replace history's identity with bob; prove with the actual openings.
+  expected: verification rejection
+  actual: verification rejection -> PASS
+
+Pi.MIDEq -> M3 too few commitments
+  The API panics before producing a proof for n=1; no verification occurs.
+  expected: proof-generation failure (input guard)
+  actual: proof-generation failure: MIDEq needs n >= 2 -> PASS
+
+Pi.VEq -> V1 equal hidden values
+  Alice and bob both commit to 1500; identity equality is unnecessary.
+  expected: verification acceptance
+  actual: verification acceptance -> PASS
+
+Pi.VEq -> V2 unequal values
+  Receiver commits to 1501; proof generation returns, verification rejects.
+  expected: verification rejection
+  actual: verification rejection -> PASS
+
+Pi.FullEq -> F1 changed blinding only
+  Commit the same identity and value with blinding 55 instead of 22.
+  expected: verification acceptance
+  actual: verification acceptance -> PASS
+
+Pi.FullEq -> F2 changed identity
+  Bob's commitment to 1500 is not a refresh of alice's.
+  expected: verification rejection
+  actual: verification rejection -> PASS
+
+Pi.FullEq -> F3 changed value
+  Alice's commitment to 1501 changes the sealed content.
+  expected: verification rejection
+  actual: verification rejection -> PASS
+
+Pi.TxVer -> T1 both claims hold
+  Payment matches the synthetic reference identity and declared value 1500.
+  expected: verification acceptance
+  actual: verification acceptance -> PASS
+
+Pi.TxVer -> T2 wrong identity
+  Bob's payment has the declared value but does not match alice's reference.
+  expected: verification rejection
+  actual: verification rejection -> PASS
+
+Pi.TxVer -> T3 tampered declared value
+  Generate for 1500, then verify the same proof against declared value 1501.
+  expected: verification rejection
+  actual: verification rejection -> PASS
+
+Pi.TxVer -> T4 changed transaction context
+  Replay the proof under synthetic-defense/tx-002.
+  expected: verification rejection
+  actual: verification rejection -> PASS
+
+BatchVer -> B1 valid batch
+  Generate three Pi.IDEq proofs solely as BatchVer prerequisites.
+  expected: verification acceptance
+  actual: verification acceptance -> PASS
+
+BatchVer -> B2 one tampered response
+  Add one to the second proof's z_val, then run the batch verifier.
+  expected: verification rejection
+  actual: verification rejection -> PASS
+
+BatchVer -> B3 individual fallback
+  After the same tamper, individual verification must identify only item 2.
+  expected: fallback flags [true, false, true]
+  observed individual acceptance flags: [true, false, true]
+  actual: fallback flags match -> PASS
+
+SPEC DIFFERENCES: TxVer merges equations with an extra hash weight;
+BatchVer uses full-field weights, not the specified 128-bit range.
+See examples/defense/SCENARIOS.md for API and operation-count differences.
+No timings, benchmarks, security proof, range checks, or KYC claims.
+SUMMARY: 17 scenarios, 17 passed, 0 failed
+
+Exit code: 0
