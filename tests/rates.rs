@@ -30,7 +30,40 @@ fn opening(id: Scalar) -> Opening {
 
 // How many of n runs the verifier ACCEPTED.
 fn accepted(n: usize, mut run: impl FnMut() -> bool) -> usize {
-    (0..n).filter(|_| run()).count()
+    use std::{fs::File, io::{BufWriter, Write}, sync::atomic::{AtomicUsize, Ordering}, time::Instant};
+    static SCENARIO: AtomicUsize = AtomicUsize::new(0);
+    let Ok(dir) = std::env::var("RATES_TIMINGS_DIR") else {
+        return (0..n).filter(|_| run()).count();
+    };
+    let index = SCENARIO.fetch_add(1, Ordering::Relaxed) + 1;
+    let dir = std::path::Path::new(&dir);
+    std::fs::create_dir_all(dir).unwrap();
+    let mut raw = BufWriter::new(File::create(dir.join(format!("scenario_{index:02}.csv"))).unwrap());
+    let mut checkpoints = BufWriter::new(File::create(dir.join(format!("scenario_{index:02}_checkpoints.csv"))).unwrap());
+    writeln!(raw, "iteration,elapsed_ns,accepted").unwrap();
+    writeln!(checkpoints, "iterations,accepted,total_operation_ns,mean_ns,stddev_ns,min_ns,max_ns").unwrap();
+    let (mut count, mut total, mut mean, mut m2) = (0usize, 0u128, 0.0f64, 0.0f64);
+    let (mut min, mut max) = (u128::MAX, 0u128);
+    eprintln!("Starting correctness scenario {index}/26: {n} trials");
+    for i in 1..=n {
+        let start = Instant::now();
+        let verdict = run();
+        let ns = start.elapsed().as_nanos();
+        count += usize::from(verdict);
+        writeln!(raw, "{i},{ns},{}", u8::from(verdict)).unwrap();
+        total += ns;
+        min = min.min(ns); max = max.max(ns);
+        let delta = ns as f64 - mean;
+        mean += delta / i as f64;
+        m2 += delta * (ns as f64 - mean);
+        if i == 1000 || i == 10000 || i % 50000 == 0 || i == n {
+            let sd = if i > 1 { (m2 / (i - 1) as f64).sqrt() } else { 0.0 };
+            writeln!(checkpoints, "{i},{count},{total},{mean:.3},{sd:.3},{min},{max}").unwrap();
+            raw.flush().unwrap(); checkpoints.flush().unwrap();
+            eprintln!("Correctness scenario {index}/26: {i}/{n}");
+        }
+    }
+    count
 }
 
 struct Row {
