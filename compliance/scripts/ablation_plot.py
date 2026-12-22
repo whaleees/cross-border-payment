@@ -32,7 +32,8 @@ def medians(pattern, keys, cols):
 
 ROUND = ["paypay_s", "verifier_s", "phi_bytes", "proofs_bytes"]
 levels = {**medians("E1_levels_small_ct.csv", ["value", "level"], ROUND),
-          **medians("E1_levels_big_ct.csv", ["value", "level"], ROUND)}
+          **medians("E1_levels_big_ct.csv", ["value", "level"], ROUND),
+          **medians("E1_levels_100k_ct.csv", ["value", "level"], ROUND)}
 levels_vt = medians("E1_levels_small_vartime.csv", ["value", "level"], ROUND)
 shuffle = medians("E2_shuffle_ct.csv", ["n", "m"], ["prove_s", "verify_s", "proof_bytes"])
 shuffle_vt = medians("E2_shuffle_vartime.csv", ["n", "m"], ["prove_s", "verify_s", "proof_bytes"])
@@ -68,14 +69,15 @@ def line(ax, x, y, colour, marker, style, label):
     ax.plot(x, y, color=colour, marker=marker, ls=style, lw=2, ms=6, label=label)
 
 
-# Levels at N = 1,000 and N = 10,000 (prover time, one panel per N).
-fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.7))
-for ax, n, scale, unit in [(axes[0], "1000", 1000, "ms"), (axes[1], "10000", 1, "s")]:
+# Levels at N = 1,000, N = 10,000, and N = 100,000 (prover time, one panel per N).
+fig, axes = plt.subplots(1, 3, figsize=(6.8, 2.6))
+for ax, n, scale, unit in [(axes[0], "1000", 1000, "ms"), (axes[1], "10000", 1, "s"), (axes[2], "100000", 1, "s")]:
     values = [levels[(n, l)][0] * scale for l in LEVELS]
-    ax.bar(LEVELS, values, color=BLUE, width=0.65)
+    ax.bar(LEVELS, values, color=BLUE, width=0.62)
     ax.set_title(f"N = {int(n):,}".replace(",", "."), fontsize=9)
-    ax.set_ylabel(f"Waktu PayPay ({unit})")
-    ax.tick_params(axis="x", labelsize=7.5)
+    ax.set_ylabel(f"Waktu Prover ({unit})", fontsize=8.5)
+    ax.set_xticks(range(len(LEVELS)))
+    ax.set_xticklabels(LEVELS, rotation=30, ha="right", fontsize=7.2)
     ax.grid(axis="x", visible=False)
 save(fig, "tingkat")
 
@@ -97,8 +99,8 @@ save(fig, "baris-kisi")
 fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.8), sharey=True)
 for ax, table, label in [(axes[0], expired, "Catatan kedaluwarsa e"), (axes[1], domestic, "Transaksi domestik baru k")]:
     xs = [k[0] for k in table]
-    line(ax, xs, [v[0] for v in table.values()], BLUE, "o", "-", "PayPay")
-    line(ax, xs, [v[1] for v in table.values()], ORANGE, "s", "--", "Verifikator")
+    line(ax, xs, [v[0] for v in table.values()], BLUE, "o", "-", "Prover")
+    line(ax, xs, [v[1] for v in table.values()], ORANGE, "s", "--", "Verifier")
     ax.set_xlabel(label)
     ax.set_yscale("log")
 axes[0].set_ylabel("Waktu satu ronde (s)")
@@ -112,7 +114,7 @@ for n, colour, marker, style in [("100", BLUE, "o", "-"), ("1000", ORANGE, "s", 
     line(ax, threads, [throughput[(n, t)][0] for t in threads], colour, marker, style,
          f"N = {int(n):,}".replace(",", "."))
 ax.axhline(500, color=INK, lw=1)
-ax.text(0, 570, "target proposal: 500 TPS", fontsize=8)
+ax.text(0, 570, "target tugas akhir: 500 TPS", fontsize=8)
 ax.set_yscale("log")
 ax.set_ylim(0.4, 1200)
 ax.set_xlabel("Jumlah thread")
@@ -126,16 +128,15 @@ save(fig, "throughput")
 # vartime column is not fully in the CSVs, so the whole table is hardcoded.
 
 # tabel-hasil-ronde: one full round at level B2, times in ms.
-ROUND_N = ["10", "100", "1000", "10000"]
-ROUND_PAYPAY = [19.6, 37.6, 178.8, 1590]
-ROUND_VARTIME = [19.9, 33.4, 138.6, None]  # "—" at N = 10.000
-ROUND_VERIFIER = [4.2, 9.7, 42.0, 361]
+# Only constant-time prover and verifier are plotted (vartime was only measured up to N = 1,000).
+ROUND_N = ["10", "100", "1000", "10000", "100000"]
+ROUND_PAYPAY = [19.6, 37.6, 178.8, 1590, 15470]
+ROUND_VERIFIER = [4.2, 9.7, 42.0, 361, 3200]
 
 fig, ax = plt.subplots(figsize=(6.3, 3.0))
 xs = [int(n) for n in ROUND_N]
-line(ax, xs, ROUND_PAYPAY, BLUE, "o", "-", "PayPay")
-line(ax, xs[:3], ROUND_VARTIME[:3], ORANGE, "s", "--", "PayPay (vartime)")
-line(ax, xs, ROUND_VERIFIER, AQUA, "^", ":", "Verifikator")
+line(ax, xs, ROUND_PAYPAY, BLUE, "o", "-", "Prover")
+line(ax, xs, ROUND_VERIFIER, AQUA, "^", ":", "Verifier")
 ax.set_xscale("log")
 ax.set_yscale("log")
 ax.set_xticks(xs)

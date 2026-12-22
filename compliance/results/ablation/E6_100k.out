@@ -1,0 +1,6 @@
+Baseline                     N=100000 e=0     PayPay 23033.0 ms (22594.7 ms)  verifier 4616.2 ms (4542.6 ms)  Phi 13482.8 KB  proofs 982.6 KB
+A1                           N=100000 e=0     PayPay 15201.9 ms (14596.3 ms)  verifier 4658.6 ms (4448.2 ms)  Phi 13482.8 KB  proofs 982.6 KB
+A2                           N=100000 e=0     PayPay 11542.6 ms (11187.8 ms)  verifier 4712.0 ms (4485.7 ms)  Phi 13482.8 KB  proofs 982.6 KB
+A3                           N=100000 e=0     PayPay 11011.2 ms (10287.0 ms)  verifier 4646.6 ms (4406.3 ms)  Phi 13482.8 KB  proofs 982.6 KB
+B1                           N=100000 e=0     PayPay 9856.0 ms (9439.2 ms)  verifier 3336.5 ms (3250.1 ms)  Phi 13482.8 KB  proofs 982.6 KB
+B2                           N=100000 e=0     PayPay 9888.8 ms (9521.4 ms)  verifier 3306.6 ms (3228.3 ms)  Phi 13481.8 KB  proofs 981.6 KB
