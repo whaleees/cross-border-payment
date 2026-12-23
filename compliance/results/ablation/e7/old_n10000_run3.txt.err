@@ -1,0 +1,1 @@
+WARNING: N=10000 — Stage 1 (ShuffleArgumentPure) runs TWICE and Stage 2's ad-hoc ProductArgument is O(N); this may take on the order of a minute. Proceeding since you asked for it.

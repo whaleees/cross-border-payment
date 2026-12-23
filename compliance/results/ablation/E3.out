@@ -1,0 +1,5 @@
+e = 0                        N=1000   e=0     PayPay 176.7 ms (170.6 ms)  verifier 41.6 ms (40.2 ms)  Phi 140.0 KB  proofs 14.8 KB
+e = 1                        N=1000   e=1     PayPay 175.9 ms (172.5 ms)  verifier 41.6 ms (40.5 ms)  Phi 140.6 KB  proofs 15.4 KB
+e = 10                       N=1000   e=10    PayPay 218.7 ms (216.1 ms)  verifier 61.2 ms (60.0 ms)  Phi 140.8 KB  proofs 15.6 KB
+e = 100                      N=1000   e=100   PayPay 554.9 ms (523.8 ms)  verifier 203.9 ms (192.5 ms)  Phi 141.0 KB  proofs 15.8 KB
+e = 500                      N=1000   e=500   PayPay 1587.9 ms (1561.4 ms)  verifier 654.0 ms (640.8 ms)  Phi 141.1 KB  proofs 15.9 KB

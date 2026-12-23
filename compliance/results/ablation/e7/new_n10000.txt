@@ -1,0 +1,2 @@
+e = 0                        N=10000  e=0     PayPay 1464.0 ms (1463.0 ms)  verifier 316.5 ms (315.6 ms)  Phi 1352.9 KB  proofs 102.7 KB
+e = 1                        N=10000  e=1     PayPay 1561.4 ms (1509.2 ms)  verifier 326.0 ms (321.9 ms)  Phi 1353.4 KB  proofs 103.2 KB

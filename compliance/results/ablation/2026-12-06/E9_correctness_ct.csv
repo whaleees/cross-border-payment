@@ -1,0 +1,13 @@
+# experiment E9_correctness, mode ct, commit cf60698, unix time 1796520399
+case,trials,wrong,kind
+honest_histories,300,0,false_rejection
+rollback_old_token,300,0,false_approval
+re_registration,300,0,false_approval
+package_for_another_round,300,0,false_approval
+request_over_the_limit,300,0,false_approval
+foreign_record_in_old_list,300,0,false_approval
+replaced_output_commitment,300,0,false_approval
+dates_moved_apart_from_amounts,300,0,false_approval
+amounts_moved_apart_from_dates,300,0,false_approval
+wrong_expired_count,300,0,false_approval
+forged_front_total,300,0,false_approval

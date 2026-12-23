@@ -1,0 +1,15 @@
+shuffle N=100    m=1   grid 1x100   prove 9.8 ms (8.6 ms)  verify 5.0 ms  proof 9.7 KB
+shuffle N=100    m=4   grid 4x25    prove 11.3 ms (10.8 ms)  verify 4.4 ms  proof 5.1 KB
+shuffle N=100    m=8   grid 8x13    prove 14.9 ms (13.9 ms)  verify 4.9 ms  proof 4.1 KB
+shuffle N=100    m=16  grid 16x7     prove 21.1 ms (20.5 ms)  verify 6.2 ms  proof 4.9 KB
+shuffle N=100    m=32  grid 32x4     prove 34.9 ms (34.5 ms)  verify 9.3 ms  proof 8.0 KB
+shuffle N=1000   m=1   grid 1x1000  prove 102.4 ms (98.0 ms)  verify 31.3 ms  proof 94.1 KB
+shuffle N=1000   m=4   grid 4x250   prove 110.8 ms (109.1 ms)  verify 25.9 ms  proof 40.3 KB
+shuffle N=1000   m=8   grid 8x125   prove 122.8 ms (119.2 ms)  verify 23.7 ms  proof 21.6 KB
+shuffle N=1000   m=16  grid 16x63    prove 138.1 ms (136.2 ms)  verify 22.8 ms  proof 13.7 KB
+shuffle N=1000   m=32  grid 32x32    prove 169.1 ms (165.9 ms)  verify 23.6 ms  proof 12.3 KB
+shuffle N=10000  m=1   grid 1x10000 prove 1012.6 ms (1005.3 ms)  verify 246.8 ms  proof 937.8 KB
+shuffle N=10000  m=4   grid 4x2500  prove 1083.2 ms (1052.5 ms)  verify 198.1 ms  proof 391.8 KB
+shuffle N=10000  m=8   grid 8x1250  prove 1161.5 ms (1141.0 ms)  verify 174.6 ms  proof 197.4 KB
+shuffle N=10000  m=16  grid 16x625   prove 1252.2 ms (1228.0 ms)  verify 162.2 ms  proof 101.5 KB
+shuffle N=10000  m=32  grid 32x313   prove 1475.7 ms (1458.6 ms)  verify 156.2 ms  proof 56.2 KB

@@ -1,0 +1,145 @@
+Loaded history recent N = 10 from D:\Kuliah\Tugas Akhir\Code-IBC\cross-border-payment\compliance\target\ablation-history-recent-10.bin
+N = 10: run 1/20N = 10: run 2/20N = 10: run 3/20N = 10: run 4/20N = 10: run 5/20N = 10: run 6/20N = 10: run 7/20N = 10: run 8/20N = 10: run 9/20N = 10: run 10/20N = 10: run 11/20N = 10: run 12/20N = 10: run 13/20N = 10: run 14/20N = 10: run 15/20N = 10: run 16/20N = 10: run 17/20N = 10: run 18/20N = 10: run 19/20N = 10: run 20/20
+Baseline                     N=10     e=0     PayPay 18.0 ms (16.6 ms)  verifier 3.6 ms (3.3 ms)  Phi 4.4 KB  proofs 3.0 KB
+A1                           N=10     e=0     PayPay 18.2 ms (17.4 ms)  verifier 3.6 ms (3.4 ms)  Phi 4.4 KB  proofs 3.0 KB
+A2                           N=10     e=0     PayPay 17.8 ms (17.1 ms)  verifier 3.5 ms (3.3 ms)  Phi 4.4 KB  proofs 3.0 KB
+A3                           N=10     e=0     PayPay 17.6 ms (17.0 ms)  verifier 3.5 ms (3.3 ms)  Phi 4.4 KB  proofs 3.0 KB
+B1                           N=10     e=0     PayPay 17.7 ms (17.0 ms)  verifier 3.4 ms (3.2 ms)  Phi 4.4 KB  proofs 3.0 KB
+B2                           N=10     e=0     PayPay 17.3 ms (16.3 ms)  verifier 3.3 ms (3.2 ms)  Phi 4.2 KB  proofs 2.8 KB
+Loaded history recent N = 100 from D:\Kuliah\Tugas Akhir\Code-IBC\cross-border-payment\compliance\target\ablation-history-recent-100.bin
+N = 100: run 1/20N = 100: run 2/20N = 100: run 3/20N = 100: run 4/20N = 100: run 5/20N = 100: run 6/20N = 100: run 7/20N = 100: run 8/20N = 100: run 9/20N = 100: run 10/20N = 100: run 11/20N = 100: run 12/20N = 100: run 13/20N = 100: run 14/20N = 100: run 15/20N = 100: run 16/20N = 100: run 17/20N = 100: run 18/20N = 100: run 19/20N = 100: run 20/20
+Baseline                     N=100    e=0     PayPay 45.9 ms (44.6 ms)  verifier 9.7 ms (9.4 ms)  Phi 18.6 KB  proofs 5.9 KB
+A1                           N=100    e=0     PayPay 40.8 ms (40.0 ms)  verifier 9.5 ms (9.1 ms)  Phi 18.6 KB  proofs 5.9 KB
+A2                           N=100    e=0     PayPay 37.8 ms (37.2 ms)  verifier 9.6 ms (9.1 ms)  Phi 18.6 KB  proofs 5.9 KB
+A3                           N=100    e=0     PayPay 37.3 ms (36.4 ms)  verifier 9.5 ms (9.2 ms)  Phi 18.6 KB  proofs 5.9 KB
+B1                           N=100    e=0     PayPay 36.3 ms (35.7 ms)  verifier 8.3 ms (7.8 ms)  Phi 18.6 KB  proofs 5.9 KB
+B2                           N=100    e=0     PayPay 32.0 ms (31.1 ms)  verifier 7.9 ms (7.7 ms)  Phi 17.9 KB  proofs 5.2 KB
+Building Andi's history (recent): 999 of 999 records
+N = 1000: run 1/20N = 1000: run 2/20N = 1000: run 3/20N = 1000: run 4/20N = 1000: run 5/20N = 1000: run 6/20N = 1000: run 7/20N = 1000: run 8/20N = 1000: run 9/20N = 1000: run 10/20N = 1000: run 11/20N = 1000: run 12/20N = 1000: run 13/20N = 1000: run 14/20N = 1000: run 15/20N = 1000: run 16/20N = 1000: run 17/20N = 1000: run 18/20N = 1000: run 19/20N = 1000: run 20/20
+Baseline                     N=1000   e=0     PayPay 409.2 ms (399.0 ms)  verifier 50.4 ms (49.4 ms)  Phi 141.0 KB  proofs 15.8 KB
+A1                           N=1000   e=0     PayPay 242.0 ms (233.8 ms)  verifier 51.3 ms (49.0 ms)  Phi 141.0 KB  proofs 15.8 KB
+A2                           N=1000   e=0     PayPay 212.1 ms (203.2 ms)  verifier 50.4 ms (48.8 ms)  Phi 141.0 KB  proofs 15.8 KB
+A3                           N=1000   e=0     PayPay 201.0 ms (196.0 ms)  verifier 50.2 ms (48.9 ms)  Phi 141.0 KB  proofs 15.8 KB
+B1                           N=1000   e=0     PayPay 194.5 ms (188.8 ms)  verifier 38.2 ms (37.2 ms)  Phi 141.0 KB  proofs 15.8 KB
+B2                           N=1000   e=0     PayPay 162.4 ms (158.9 ms)  verifier 38.0 ms (36.5 ms)  Phi 140.0 KB  proofs 14.8 KB
+Building Andi's history (recent): 1000 of 9999 recordsBuilding Andi's history (recent): 2000 of 9999 recordsBuilding Andi's history (recent): 3000 of 9999 recordsBuilding Andi's history (recent): 4000 of 9999 recordsBuilding Andi's history (recent): 5000 of 9999 recordsBuilding Andi's history (recent): 6000 of 9999 recordsBuilding Andi's history (recent): 7000 of 9999 recordsBuilding Andi's history (recent): 8000 of 9999 recordsBuilding Andi's history (recent): 9000 of 9999 recordsBuilding Andi's history (recent): 9999 of 9999 records
+N = 10000: run 1/5N = 10000: run 2/5N = 10000: run 3/5N = 10000: run 4/5N = 10000: run 5/5
+Baseline                     N=10000  e=0     PayPay 4183.9 ms (4049.4 ms)  verifier 432.7 ms (428.4 ms)  Phi 1353.9 KB  proofs 103.7 KB
+A1                           N=10000  e=0     PayPay 2306.6 ms (2292.4 ms)  verifier 430.3 ms (427.5 ms)  Phi 1353.9 KB  proofs 103.7 KB
+A2                           N=10000  e=0     PayPay 1901.1 ms (1872.0 ms)  verifier 428.5 ms (425.9 ms)  Phi 1353.9 KB  proofs 103.7 KB
+A3                           N=10000  e=0     PayPay 1816.2 ms (1810.4 ms)  verifier 430.5 ms (426.8 ms)  Phi 1353.9 KB  proofs 103.7 KB
+B1                           N=10000  e=0     PayPay 1740.6 ms (1709.1 ms)  verifier 315.3 ms (309.2 ms)  Phi 1353.9 KB  proofs 103.7 KB
+B2                           N=10000  e=0     PayPay 1429.3 ms (1415.6 ms)  verifier 311.7 ms (310.8 ms)  Phi 1352.9 KB  proofs 102.7 KB
+shuffle N = 100, m = 1: run 1/10shuffle N = 100, m = 1: run 2/10shuffle N = 100, m = 1: run 3/10shuffle N = 100, m = 1: run 4/10shuffle N = 100, m = 1: run 5/10shuffle N = 100, m = 1: run 6/10shuffle N = 100, m = 1: run 7/10shuffle N = 100, m = 1: run 8/10shuffle N = 100, m = 1: run 9/10shuffle N = 100, m = 1: run 10/10
+shuffle N=100    m=1   grid 1x100   prove 9.7 ms (9.4 ms)  verify 4.6 ms  proof 9.7 KB
+shuffle N = 100, m = 4: run 1/10shuffle N = 100, m = 4: run 2/10shuffle N = 100, m = 4: run 3/10shuffle N = 100, m = 4: run 4/10shuffle N = 100, m = 4: run 5/10shuffle N = 100, m = 4: run 6/10shuffle N = 100, m = 4: run 7/10shuffle N = 100, m = 4: run 8/10shuffle N = 100, m = 4: run 9/10shuffle N = 100, m = 4: run 10/10
+shuffle N=100    m=4   grid 4x25    prove 11.1 ms (10.8 ms)  verify 4.1 ms  proof 5.1 KB
+shuffle N = 100, m = 8: run 1/10shuffle N = 100, m = 8: run 2/10shuffle N = 100, m = 8: run 3/10shuffle N = 100, m = 8: run 4/10shuffle N = 100, m = 8: run 5/10shuffle N = 100, m = 8: run 6/10shuffle N = 100, m = 8: run 7/10shuffle N = 100, m = 8: run 8/10shuffle N = 100, m = 8: run 9/10shuffle N = 100, m = 8: run 10/10
+shuffle N=100    m=8   grid 8x13    prove 12.9 ms (12.5 ms)  verify 4.4 ms  proof 4.1 KB
+shuffle N = 100, m = 16: run 1/10shuffle N = 100, m = 16: run 2/10shuffle N = 100, m = 16: run 3/10shuffle N = 100, m = 16: run 4/10shuffle N = 100, m = 16: run 5/10shuffle N = 100, m = 16: run 6/10shuffle N = 100, m = 16: run 7/10shuffle N = 100, m = 16: run 8/10shuffle N = 100, m = 16: run 9/10shuffle N = 100, m = 16: run 10/10
+shuffle N=100    m=16  grid 16x7     prove 18.4 ms (18.2 ms)  verify 5.7 ms  proof 4.9 KB
+shuffle N = 100, m = 32: run 1/10shuffle N = 100, m = 32: run 2/10shuffle N = 100, m = 32: run 3/10shuffle N = 100, m = 32: run 4/10shuffle N = 100, m = 32: run 5/10shuffle N = 100, m = 32: run 6/10shuffle N = 100, m = 32: run 7/10shuffle N = 100, m = 32: run 8/10shuffle N = 100, m = 32: run 9/10shuffle N = 100, m = 32: run 10/10
+shuffle N=100    m=32  grid 32x4     prove 30.9 ms (30.4 ms)  verify 8.1 ms  proof 8.0 KB
+shuffle N = 1000, m = 1: run 1/10shuffle N = 1000, m = 1: run 2/10shuffle N = 1000, m = 1: run 3/10shuffle N = 1000, m = 1: run 4/10shuffle N = 1000, m = 1: run 5/10shuffle N = 1000, m = 1: run 6/10shuffle N = 1000, m = 1: run 7/10shuffle N = 1000, m = 1: run 8/10shuffle N = 1000, m = 1: run 9/10shuffle N = 1000, m = 1: run 10/10
+shuffle N=1000   m=1   grid 1x1000  prove 93.9 ms (92.7 ms)  verify 27.5 ms  proof 94.1 KB
+shuffle N = 1000, m = 4: run 1/10shuffle N = 1000, m = 4: run 2/10shuffle N = 1000, m = 4: run 3/10shuffle N = 1000, m = 4: run 4/10shuffle N = 1000, m = 4: run 5/10shuffle N = 1000, m = 4: run 6/10shuffle N = 1000, m = 4: run 7/10shuffle N = 1000, m = 4: run 8/10shuffle N = 1000, m = 4: run 9/10shuffle N = 1000, m = 4: run 10/10
+shuffle N=1000   m=4   grid 4x250   prove 99.6 ms (96.3 ms)  verify 23.2 ms  proof 40.3 KB
+shuffle N = 1000, m = 8: run 1/10shuffle N = 1000, m = 8: run 2/10shuffle N = 1000, m = 8: run 3/10shuffle N = 1000, m = 8: run 4/10shuffle N = 1000, m = 8: run 5/10shuffle N = 1000, m = 8: run 6/10shuffle N = 1000, m = 8: run 7/10shuffle N = 1000, m = 8: run 8/10shuffle N = 1000, m = 8: run 9/10shuffle N = 1000, m = 8: run 10/10
+shuffle N=1000   m=8   grid 8x125   prove 102.1 ms (98.9 ms)  verify 22.1 ms  proof 21.6 KB
+shuffle N = 1000, m = 16: run 1/10shuffle N = 1000, m = 16: run 2/10shuffle N = 1000, m = 16: run 3/10shuffle N = 1000, m = 16: run 4/10shuffle N = 1000, m = 16: run 5/10shuffle N = 1000, m = 16: run 6/10shuffle N = 1000, m = 16: run 7/10shuffle N = 1000, m = 16: run 8/10shuffle N = 1000, m = 16: run 9/10shuffle N = 1000, m = 16: run 10/10
+shuffle N=1000   m=16  grid 16x63    prove 121.5 ms (114.8 ms)  verify 21.8 ms  proof 13.7 KB
+shuffle N = 1000, m = 32: run 1/10shuffle N = 1000, m = 32: run 2/10shuffle N = 1000, m = 32: run 3/10shuffle N = 1000, m = 32: run 4/10shuffle N = 1000, m = 32: run 5/10shuffle N = 1000, m = 32: run 6/10shuffle N = 1000, m = 32: run 7/10shuffle N = 1000, m = 32: run 8/10shuffle N = 1000, m = 32: run 9/10shuffle N = 1000, m = 32: run 10/10
+shuffle N=1000   m=32  grid 32x32    prove 159.3 ms (154.9 ms)  verify 24.4 ms  proof 12.3 KB
+shuffle N = 10000, m = 1: run 1/10shuffle N = 10000, m = 1: run 2/10shuffle N = 10000, m = 1: run 3/10shuffle N = 10000, m = 1: run 4/10shuffle N = 10000, m = 1: run 5/10shuffle N = 10000, m = 1: run 6/10shuffle N = 10000, m = 1: run 7/10shuffle N = 10000, m = 1: run 8/10shuffle N = 10000, m = 1: run 9/10shuffle N = 10000, m = 1: run 10/10
+shuffle N=10000  m=1   grid 1x10000 prove 1005.5 ms (959.7 ms)  verify 235.9 ms  proof 937.8 KB
+shuffle N = 10000, m = 4: run 1/10shuffle N = 10000, m = 4: run 2/10shuffle N = 10000, m = 4: run 3/10shuffle N = 10000, m = 4: run 4/10shuffle N = 10000, m = 4: run 5/10shuffle N = 10000, m = 4: run 6/10shuffle N = 10000, m = 4: run 7/10shuffle N = 10000, m = 4: run 8/10shuffle N = 10000, m = 4: run 9/10shuffle N = 10000, m = 4: run 10/10
+shuffle N=10000  m=4   grid 4x2500  prove 984.8 ms (971.6 ms)  verify 187.2 ms  proof 391.8 KB
+shuffle N = 10000, m = 8: run 1/10shuffle N = 10000, m = 8: run 2/10shuffle N = 10000, m = 8: run 3/10shuffle N = 10000, m = 8: run 4/10shuffle N = 10000, m = 8: run 5/10shuffle N = 10000, m = 8: run 6/10shuffle N = 10000, m = 8: run 7/10shuffle N = 10000, m = 8: run 8/10shuffle N = 10000, m = 8: run 9/10shuffle N = 10000, m = 8: run 10/10
+shuffle N=10000  m=8   grid 8x1250  prove 997.3 ms (988.0 ms)  verify 165.7 ms  proof 197.4 KB
+shuffle N = 10000, m = 16: run 1/10shuffle N = 10000, m = 16: run 2/10shuffle N = 10000, m = 16: run 3/10shuffle N = 10000, m = 16: run 4/10shuffle N = 10000, m = 16: run 5/10shuffle N = 10000, m = 16: run 6/10shuffle N = 10000, m = 16: run 7/10shuffle N = 10000, m = 16: run 8/10shuffle N = 10000, m = 16: run 9/10shuffle N = 10000, m = 16: run 10/10
+shuffle N=10000  m=16  grid 16x625   prove 1108.7 ms (1103.6 ms)  verify 155.9 ms  proof 101.5 KB
+shuffle N = 10000, m = 32: run 1/10shuffle N = 10000, m = 32: run 2/10shuffle N = 10000, m = 32: run 3/10shuffle N = 10000, m = 32: run 4/10shuffle N = 10000, m = 32: run 5/10shuffle N = 10000, m = 32: run 6/10shuffle N = 10000, m = 32: run 7/10shuffle N = 10000, m = 32: run 8/10shuffle N = 10000, m = 32: run 9/10shuffle N = 10000, m = 32: run 10/10
+shuffle N=10000  m=32  grid 32x313   prove 1343.4 ms (1333.9 ms)  verify 152.4 ms  proof 56.2 KB
+Building Andi's history (expired0): 999 of 999 records
+e = 0: run 1/20e = 0: run 2/20e = 0: run 3/20e = 0: run 4/20e = 0: run 5/20e = 0: run 6/20e = 0: run 7/20e = 0: run 8/20e = 0: run 9/20e = 0: run 10/20e = 0: run 11/20e = 0: run 12/20e = 0: run 13/20e = 0: run 14/20e = 0: run 15/20e = 0: run 16/20e = 0: run 17/20e = 0: run 18/20e = 0: run 19/20e = 0: run 20/20
+e = 0                        N=1000   e=0     PayPay 164.8 ms (161.6 ms)  verifier 39.2 ms (38.0 ms)  Phi 140.0 KB  proofs 14.8 KB
+Building Andi's history (expired1): 999 of 999 records
+e = 1: run 1/20e = 1: run 2/20e = 1: run 3/20e = 1: run 4/20e = 1: run 5/20e = 1: run 6/20e = 1: run 7/20e = 1: run 8/20e = 1: run 9/20e = 1: run 10/20e = 1: run 11/20e = 1: run 12/20e = 1: run 13/20e = 1: run 14/20e = 1: run 15/20e = 1: run 16/20e = 1: run 17/20e = 1: run 18/20e = 1: run 19/20e = 1: run 20/20
+e = 1                        N=1000   e=1     PayPay 175.3 ms (165.5 ms)  verifier 40.8 ms (38.9 ms)  Phi 140.6 KB  proofs 15.4 KB
+Building Andi's history (expired10): 999 of 999 records
+e = 10: run 1/20e = 10: run 2/20e = 10: run 3/20e = 10: run 4/20e = 10: run 5/20e = 10: run 6/20e = 10: run 7/20e = 10: run 8/20e = 10: run 9/20e = 10: run 10/20e = 10: run 11/20e = 10: run 12/20e = 10: run 13/20e = 10: run 14/20e = 10: run 15/20e = 10: run 16/20e = 10: run 17/20e = 10: run 18/20e = 10: run 19/20e = 10: run 20/20
+e = 10                       N=1000   e=10    PayPay 208.6 ms (205.0 ms)  verifier 58.1 ms (56.9 ms)  Phi 140.8 KB  proofs 15.6 KB
+Building Andi's history (expired100): 999 of 999 records
+e = 100: run 1/20e = 100: run 2/20e = 100: run 3/20e = 100: run 4/20e = 100: run 5/20e = 100: run 6/20e = 100: run 7/20e = 100: run 8/20e = 100: run 9/20e = 100: run 10/20e = 100: run 11/20e = 100: run 12/20e = 100: run 13/20e = 100: run 14/20e = 100: run 15/20e = 100: run 16/20e = 100: run 17/20e = 100: run 18/20e = 100: run 19/20e = 100: run 20/20
+e = 100                      N=1000   e=100   PayPay 498.7 ms (491.8 ms)  verifier 180.7 ms (178.3 ms)  Phi 141.0 KB  proofs 15.8 KB
+Building Andi's history (expired500): 999 of 999 records
+e = 500: run 1/20e = 500: run 2/20e = 500: run 3/20e = 500: run 4/20e = 500: run 5/20e = 500: run 6/20e = 500: run 7/20e = 500: run 8/20e = 500: run 9/20e = 500: run 10/20e = 500: run 11/20e = 500: run 12/20e = 500: run 13/20e = 500: run 14/20e = 500: run 15/20e = 500: run 16/20e = 500: run 17/20e = 500: run 18/20e = 500: run 19/20e = 500: run 20/20
+e = 500                      N=1000   e=500   PayPay 1502.0 ms (1484.0 ms)  verifier 616.7 ms (603.2 ms)  Phi 141.1 KB  proofs 15.9 KB
+Loaded history recent N = 1000 from D:\Kuliah\Tugas Akhir\Code-IBC\cross-border-payment\compliance\target\ablation-history-recent-1000.bin
+k = 0: run 1/20k = 0: run 2/20k = 0: run 3/20k = 0: run 4/20k = 0: run 5/20k = 0: run 6/20k = 0: run 7/20k = 0: run 8/20k = 0: run 9/20k = 0: run 10/20k = 0: run 11/20k = 0: run 12/20k = 0: run 13/20k = 0: run 14/20k = 0: run 15/20k = 0: run 16/20k = 0: run 17/20k = 0: run 18/20k = 0: run 19/20k = 0: run 20/20
+k = 0                        N=1000   e=0     PayPay 167.0 ms (163.5 ms)  verifier 40.0 ms (38.7 ms)  Phi 140.0 KB  proofs 14.8 KB
+k = 1: run 1/20k = 1: run 2/20k = 1: run 3/20k = 1: run 4/20k = 1: run 5/20k = 1: run 6/20k = 1: run 7/20k = 1: run 8/20k = 1: run 9/20k = 1: run 10/20k = 1: run 11/20k = 1: run 12/20k = 1: run 13/20k = 1: run 14/20k = 1: run 15/20k = 1: run 16/20k = 1: run 17/20k = 1: run 18/20k = 1: run 19/20k = 1: run 20/20
+k = 1                        N=1001   e=0     PayPay 179.2 ms (177.6 ms)  verifier 40.6 ms (39.7 ms)  Phi 140.4 KB  proofs 15.0 KB
+k = 10: run 1/20k = 10: run 2/20k = 10: run 3/20k = 10: run 4/20k = 10: run 5/20k = 10: run 6/20k = 10: run 7/20k = 10: run 8/20k = 10: run 9/20k = 10: run 10/20k = 10: run 11/20k = 10: run 12/20k = 10: run 13/20k = 10: run 14/20k = 10: run 15/20k = 10: run 16/20k = 10: run 17/20k = 10: run 18/20k = 10: run 19/20k = 10: run 20/20
+k = 10                       N=1010   e=0     PayPay 281.3 ms (274.2 ms)  verifier 63.9 ms (62.1 ms)  Phi 142.9 KB  proofs 16.1 KB
+k = 100: run 1/20k = 100: run 2/20k = 100: run 3/20k = 100: run 4/20k = 100: run 5/20k = 100: run 6/20k = 100: run 7/20k = 100: run 8/20k = 100: run 9/20k = 100: run 10/20k = 100: run 11/20k = 100: run 12/20k = 100: run 13/20k = 100: run 14/20k = 100: run 15/20k = 100: run 16/20k = 100: run 17/20k = 100: run 18/20k = 100: run 19/20k = 100: run 20/20
+k = 100                      N=1100   e=0     PayPay 1255.5 ms (1156.9 ms)  verifier 260.4 ms (239.0 ms)  Phi 166.4 KB  proofs 25.5 KB
+k = 999: run 1/20k = 999: run 2/20k = 999: run 3/20k = 999: run 4/20k = 999: run 5/20k = 999: run 6/20k = 999: run 7/20k = 999: run 8/20k = 999: run 9/20k = 999: run 10/20k = 999: run 11/20k = 999: run 12/20k = 999: run 13/20k = 999: run 14/20k = 999: run 15/20k = 999: run 16/20memory allocation of 14680064 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Building Andi's history (year): 999 of 999 records
+T = 30: run 1/20T = 30: run 2/20T = 30: run 3/20T = 30: run 4/20T = 30: run 5/20memory allocation of 3670016 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Loaded history recent N = 10 from D:\Kuliah\Tugas Akhir\Code-IBC\cross-border-payment\compliance\target\ablation-history-recent-10.bin
+N = 10: run 1/20N = 10: run 2/20N = 10: run 3/20N = 10: run 4/20N = 10: run 5/20N = 10: run 6/20N = 10: run 7/20N = 10: run 8/20N = 10: run 9/20N = 10: run 10/20N = 10: run 11/20N = 10: run 12/20N = 10: run 13/20N = 10: run 14/20N = 10: run 15/20N = 10: run 16/20N = 10: run 17/20N = 10: run 18/20N = 10: run 19/20N = 10: run 20/20
+Baseline                     N=10     e=0     PayPay 20.7 ms (19.5 ms)  verifier 4.3 ms (4.1 ms)  Phi 4.4 KB  proofs 3.0 KB
+A1                           N=10     e=0     PayPay 20.9 ms (20.0 ms)  verifier 4.3 ms (4.1 ms)  Phi 4.4 KB  proofs 3.0 KB
+A2                           N=10     e=0     PayPay 20.7 ms (19.7 ms)  verifier 4.3 ms (4.1 ms)  Phi 4.4 KB  proofs 3.0 KB
+A3                           N=10     e=0     PayPay 20.2 ms (19.5 ms)  verifier 4.2 ms (4.1 ms)  Phi 4.4 KB  proofs 3.0 KB
+B1                           N=10     e=0     PayPay 20.4 ms (19.1 ms)  verifier 4.1 ms (3.9 ms)  Phi 4.4 KB  proofs 3.0 KB
+B2                           N=10     e=0     PayPay 20.0 ms (19.2 ms)  verifier 4.1 ms (3.9 ms)  Phi 4.2 KB  proofs 2.8 KB
+Loaded history recent N = 100 from D:\Kuliah\Tugas Akhir\Code-IBC\cross-border-payment\compliance\target\ablation-history-recent-100.bin
+N = 100: run 1/20N = 100: run 2/20N = 100: run 3/20N = 100: run 4/20N = 100: run 5/20N = 100: run 6/20N = 100: run 7/20N = 100: run 8/20N = 100: run 9/20N = 100: run 10/20N = 100: run 11/20N = 100: run 12/20N = 100: run 13/20N = 100: run 14/20N = 100: run 15/20N = 100: run 16/20N = 100: run 17/20N = 100: run 18/20N = 100: run 19/20N = 100: run 20/20
+Baseline                     N=100    e=0     PayPay 45.2 ms (42.8 ms)  verifier 11.6 ms (11.2 ms)  Phi 18.6 KB  proofs 5.9 KB
+A1                           N=100    e=0     PayPay 42.6 ms (40.5 ms)  verifier 11.5 ms (10.8 ms)  Phi 18.6 KB  proofs 5.9 KB
+A2                           N=100    e=0     PayPay 39.0 ms (36.9 ms)  verifier 11.6 ms (10.8 ms)  Phi 18.6 KB  proofs 5.9 KB
+A3                           N=100    e=0     PayPay 37.7 ms (35.5 ms)  verifier 11.6 ms (10.9 ms)  Phi 18.6 KB  proofs 5.9 KB
+B1                           N=100    e=0     PayPay 36.7 ms (34.8 ms)  verifier 10.0 ms (9.3 ms)  Phi 18.6 KB  proofs 5.9 KB
+B2                           N=100    e=0     PayPay 34.1 ms (32.2 ms)  verifier 9.6 ms (9.0 ms)  Phi 17.9 KB  proofs 5.2 KB
+Loaded history recent N = 1000 from D:\Kuliah\Tugas Akhir\Code-IBC\cross-border-payment\compliance\target\ablation-history-recent-1000.bin
+N = 1000: run 1/20N = 1000: run 2/20N = 1000: run 3/20N = 1000: run 4/20N = 1000: run 5/20N = 1000: run 6/20N = 1000: run 7/20N = 1000: run 8/20N = 1000: run 9/20N = 1000: run 10/20N = 1000: run 11/20N = 1000: run 12/20N = 1000: run 13/20N = 1000: run 14/20N = 1000: run 15/20N = 1000: run 16/20N = 1000: run 17/20N = 1000: run 18/20N = 1000: run 19/20N = 1000: run 20/20
+Baseline                     N=1000   e=0     PayPay 291.0 ms (263.5 ms)  verifier 59.4 ms (54.7 ms)  Phi 141.0 KB  proofs 15.8 KB
+A1                           N=1000   e=0     PayPay 223.0 ms (200.9 ms)  verifier 59.8 ms (53.5 ms)  Phi 141.0 KB  proofs 15.8 KB
+A2                           N=1000   e=0     PayPay 183.0 ms (168.6 ms)  verifier 58.9 ms (54.3 ms)  Phi 141.0 KB  proofs 15.8 KB
+A3                           N=1000   e=0     PayPay 174.3 ms (159.1 ms)  verifier 59.9 ms (54.0 ms)  Phi 141.0 KB  proofs 15.8 KB
+B1                           N=1000   e=0     PayPay 163.3 ms (148.4 ms)  verifier 45.3 ms (41.7 ms)  Phi 141.0 KB  proofs 15.8 KB
+B2                           N=1000   e=0     PayPay 151.1 ms (137.4 ms)  verifier 44.2 ms (40.4 ms)  Phi 140.0 KB  proofs 14.8 KB
+shuffle N = 100, m = 1: run 1/10shuffle N = 100, m = 1: run 2/10shuffle N = 100, m = 1: run 3/10shuffle N = 100, m = 1: run 4/10shuffle N = 100, m = 1: run 5/10shuffle N = 100, m = 1: run 6/10shuffle N = 100, m = 1: run 7/10shuffle N = 100, m = 1: run 8/10shuffle N = 100, m = 1: run 9/10shuffle N = 100, m = 1: run 10/10
+shuffle N=100    m=1   grid 1x100   prove 7.3 ms (7.1 ms)  verify 5.1 ms  proof 9.7 KB
+shuffle N = 100, m = 4: run 1/10shuffle N = 100, m = 4: run 2/10shuffle N = 100, m = 4: run 3/10shuffle N = 100, m = 4: run 4/10shuffle N = 100, m = 4: run 5/10shuffle N = 100, m = 4: run 6/10shuffle N = 100, m = 4: run 7/10shuffle N = 100, m = 4: run 8/10shuffle N = 100, m = 4: run 9/10shuffle N = 100, m = 4: run 10/10
+shuffle N=100    m=4   grid 4x25    prove 8.8 ms (8.6 ms)  verify 4.6 ms  proof 5.1 KB
+shuffle N = 100, m = 8: run 1/10shuffle N = 100, m = 8: run 2/10shuffle N = 100, m = 8: run 3/10shuffle N = 100, m = 8: run 4/10shuffle N = 100, m = 8: run 5/10shuffle N = 100, m = 8: run 6/10shuffle N = 100, m = 8: run 7/10shuffle N = 100, m = 8: run 8/10shuffle N = 100, m = 8: run 9/10shuffle N = 100, m = 8: run 10/10
+shuffle N=100    m=8   grid 8x13    prove 10.5 ms (10.4 ms)  verify 4.8 ms  proof 4.1 KB
+shuffle N = 100, m = 16: run 1/10shuffle N = 100, m = 16: run 2/10shuffle N = 100, m = 16: run 3/10shuffle N = 100, m = 16: run 4/10shuffle N = 100, m = 16: run 5/10shuffle N = 100, m = 16: run 6/10shuffle N = 100, m = 16: run 7/10shuffle N = 100, m = 16: run 8/10shuffle N = 100, m = 16: run 9/10shuffle N = 100, m = 16: run 10/10
+shuffle N=100    m=16  grid 16x7     prove 15.7 ms (15.1 ms)  verify 6.2 ms  proof 4.9 KB
+shuffle N = 100, m = 32: run 1/10shuffle N = 100, m = 32: run 2/10shuffle N = 100, m = 32: run 3/10shuffle N = 100, m = 32: run 4/10shuffle N = 100, m = 32: run 5/10shuffle N = 100, m = 32: run 6/10shuffle N = 100, m = 32: run 7/10shuffle N = 100, m = 32: run 8/10shuffle N = 100, m = 32: run 9/10shuffle N = 100, m = 32: run 10/10
+shuffle N=100    m=32  grid 32x4     prove 26.9 ms (26.3 ms)  verify 8.6 ms  proof 8.0 KB
+shuffle N = 1000, m = 1: run 1/10shuffle N = 1000, m = 1: run 2/10shuffle N = 1000, m = 1: run 3/10shuffle N = 1000, m = 1: run 4/10shuffle N = 1000, m = 1: run 5/10shuffle N = 1000, m = 1: run 6/10shuffle N = 1000, m = 1: run 7/10shuffle N = 1000, m = 1: run 8/10shuffle N = 1000, m = 1: run 9/10shuffle N = 1000, m = 1: run 10/10
+shuffle N=1000   m=1   grid 1x1000  prove 53.7 ms (52.3 ms)  verify 29.1 ms  proof 94.1 KB
+shuffle N = 1000, m = 4: run 1/10shuffle N = 1000, m = 4: run 2/10shuffle N = 1000, m = 4: run 3/10shuffle N = 1000, m = 4: run 4/10shuffle N = 1000, m = 4: run 5/10shuffle N = 1000, m = 4: run 6/10shuffle N = 1000, m = 4: run 7/10shuffle N = 1000, m = 4: run 8/10shuffle N = 1000, m = 4: run 9/10shuffle N = 1000, m = 4: run 10/10
+shuffle N=1000   m=4   grid 4x250   prove 63.3 ms (62.8 ms)  verify 24.6 ms  proof 40.3 KB
+shuffle N = 1000, m = 8: run 1/10shuffle N = 1000, m = 8: run 2/10shuffle N = 1000, m = 8: run 3/10shuffle N = 1000, m = 8: run 4/10shuffle N = 1000, m = 8: run 5/10shuffle N = 1000, m = 8: run 6/10shuffle N = 1000, m = 8: run 7/10shuffle N = 1000, m = 8: run 8/10shuffle N = 1000, m = 8: run 9/10shuffle N = 1000, m = 8: run 10/10
+shuffle N=1000   m=8   grid 8x125   prove 74.5 ms (73.7 ms)  verify 22.5 ms  proof 21.6 KB
+shuffle N = 1000, m = 16: run 1/10shuffle N = 1000, m = 16: run 2/10shuffle N = 1000, m = 16: run 3/10shuffle N = 1000, m = 16: run 4/10shuffle N = 1000, m = 16: run 5/10shuffle N = 1000, m = 16: run 6/10shuffle N = 1000, m = 16: run 7/10shuffle N = 1000, m = 16: run 8/10shuffle N = 1000, m = 16: run 9/10shuffle N = 1000, m = 16: run 10/10
+shuffle N=1000   m=16  grid 16x63    prove 87.7 ms (86.1 ms)  verify 22.0 ms  proof 13.7 KB
+shuffle N = 1000, m = 32: run 1/10shuffle N = 1000, m = 32: run 2/10shuffle N = 1000, m = 32: run 3/10shuffle N = 1000, m = 32: run 4/10shuffle N = 1000, m = 32: run 5/10shuffle N = 1000, m = 32: run 6/10shuffle N = 1000, m = 32: run 7/10shuffle N = 1000, m = 32: run 8/10shuffle N = 1000, m = 32: run 9/10shuffle N = 1000, m = 32: run 10/10
+shuffle N=1000   m=32  grid 32x32    prove 112.2 ms (110.7 ms)  verify 23.3 ms  proof 12.3 KB
+shuffle N = 10000, m = 1: run 1/10shuffle N = 10000, m = 1: run 2/10shuffle N = 10000, m = 1: run 3/10shuffle N = 10000, m = 1: run 4/10shuffle N = 10000, m = 1: run 5/10shuffle N = 10000, m = 1: run 6/10shuffle N = 10000, m = 1: run 7/10shuffle N = 10000, m = 1: run 8/10shuffle N = 10000, m = 1: run 9/10shuffle N = 10000, m = 1: run 10/10
+shuffle N=10000  m=1   grid 1x10000 prove 473.7 ms (467.3 ms)  verify 241.9 ms  proof 937.8 KB
+shuffle N = 10000, m = 4: run 1/10shuffle N = 10000, m = 4: run 2/10shuffle N = 10000, m = 4: run 3/10shuffle N = 10000, m = 4: run 4/10shuffle N = 10000, m = 4: run 5/10shuffle N = 10000, m = 4: run 6/10shuffle N = 10000, m = 4: run 7/10shuffle N = 10000, m = 4: run 8/10shuffle N = 10000, m = 4: run 9/10shuffle N = 10000, m = 4: run 10/10
+shuffle N=10000  m=4   grid 4x2500  prove 542.4 ms (506.8 ms)  verify 201.0 ms  proof 391.8 KB
+shuffle N = 10000, m = 8: run 1/10shuffle N = 10000, m = 8: run 2/10shuffle N = 10000, m = 8: run 3/10shuffle N = 10000, m = 8: run 4/10shuffle N = 10000, m = 8: run 5/10shuffle N = 10000, m = 8: run 6/10shuffle N = 10000, m = 8: run 7/10shuffle N = 10000, m = 8: run 8/10shuffle N = 10000, m = 8: run 9/10shuffle N = 10000, m = 8: run 10/10
+shuffle N=10000  m=8   grid 8x1250  prove 552.9 ms (548.6 ms)  verify 170.7 ms  proof 197.4 KB
+shuffle N = 10000, m = 16: run 1/10shuffle N = 10000, m = 16: run 2/10shuffle N = 10000, m = 16: run 3/10shuffle N = 10000, m = 16: run 4/10shuffle N = 10000, m = 16: run 5/10shuffle N = 10000, m = 16: run 6/10shuffle N = 10000, m = 16: run 7/10shuffle N = 10000, m = 16: run 8/10shuffle N = 10000, m = 16: run 9/10shuffle N = 10000, m = 16: run 10/10
+shuffle N=10000  m=16  grid 16x625   prove 654.7 ms (650.3 ms)  verify 159.7 ms  proof 101.5 KB
+shuffle N = 10000, m = 32: run 1/10shuffle N = 10000, m = 32: run 2/10shuffle N = 10000, m = 32: run 3/10shuffle N = 10000, m = 32: run 4/10shuffle N = 10000, m = 32: run 5/10shuffle N = 10000, m = 32: run 6/10shuffle N = 10000, m = 32: run 7/10shuffle N = 10000, m = 32: run 8/10shuffle N = 10000, m = 32: run 9/10shuffle N = 10000, m = 32: run 10/10
+shuffle N=10000  m=32  grid 32x313   prove 872.6 ms (848.0 ms)  verify 162.6 ms  proof 56.2 KB
